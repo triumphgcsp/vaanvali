@@ -17,7 +17,12 @@ The workflow runs every hour.
 - Search finds old names too (Madras, Bombay, Trichy, Ooty...) and Tamil or Hindi spellings.
 - The map zooms from the whole globe down to about 150 km across (scroll, pinch, double-click, the + and − buttons, or the + and − keys). Town names appear as you zoom in, largest first, without overlapping. Tap a name or any spot to open its forecast.
 - "Ocean and cyclones" layers: ocean wind with moving particles, and wave height. Active storms show a spinning marker, the observed track and the forecast track. "Follow storm" opens the storm's details.
-- The page now has a mobile viewport, so phones get the phone layout (search at the top, the page scrolls to the footer).
+- The page now has a mobile viewport, so phones get the phone layout.
+
+## Phone layout, storm playback and street map (added 6 Dec 2026, later)
+- Phones: full-screen map, search bar and layer chips on top, a ☰ menu for the pages, and the forecast in a bottom sheet (tap or drag the grip: peek, half, full). The footer is at the end of the sheet.
+- Storms: "▶ Play track and forecast" in a storm's panel (and "Replay storm" on desktop) moves the storm smoothly along its observed track, then its forecast track, with date, time and wind. The map follows it until you drag.
+- Street map: when you zoom in past state level, OpenStreetMap tiles fade in under the weather colours. Zoom goes down to about 1 km across a phone screen (the km scale shows under the zoom buttons). Tiles come from tile.openstreetmap.org (free, attribution shown on the map). Their tile policy is for light use: if the site gets heavy traffic, switch `TILE_URL` in app.html to a paid or self-hosted tile service.
 
 ## Set up
 1. Create a GitHub repository, put these files in it, push.

@@ -69,7 +69,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #sugg .sx{color:#5C6B7A;font-size:12px;cursor:default;background:none!important}
 .zoomctl{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:3}
 .zoomctl button{width:36px;height:36px;border-radius:10px;font:600 20px/1 var(--font-b);color:var(--fg);background:rgba(11,42,74,.86);border:1px solid var(--line);cursor:pointer;backdrop-filter:blur(6px)}
-#zlvl{font-size:10.5px;color:var(--mute);text-align:center}
+#zlvl{font-size:10.5px;color:var(--fg);text-align:center;text-shadow:0 1px 2px #000}
+#osmattr{position:absolute;right:8px;bottom:4px;font-size:10.5px;background:rgba(255,255,255,.85);color:#14202B;padding:1px 6px;border-radius:4px;z-index:5}#osmattr a{color:#1E6FD9}
+@media (max-width:760px){#osmattr{bottom:calc(var(--peek,190px) + 2px)}}
 .cyact{margin-top:6px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
 .cyact button{border-color:#ff8a5a}
 .meteo{width:100%;height:auto;display:block;margin:4px 0 10px}
@@ -188,26 +190,68 @@ tr.cur td{background:#EAF2FD;font-weight:600}
 :root[lang=ta] .vv-langsw button[lang=hi],:root[lang=hi] .vv-langsw button[lang=ta],.vv-langsw button[lang=ta]{font-family:'Noto Sans Tamil',Inter,sans-serif}
 .vv-langsw button[lang=hi]{font-family:'Noto Sans Devanagari',Inter,sans-serif}
 
-/* phones: the page scrolls (map and forecast fill the first screen, the legal footer follows), compact controls */
+/* ---------- phone layout (Windy-style): full-screen map, top search, layer chips, forecast in a bottom sheet ---------- */
+#menubtn,#sheetgrip,#zhome{display:none}
 @media (max-width:760px){
-  body{overflow-x:hidden;overflow-y:auto;display:block;height:auto}
-  #app{height:calc(100svh - 50px);grid-template-rows:minmax(0,1fr) 40%}
-  .brand h1,.brand p{display:none}
-  .brand{left:12px;top:6px}
-  .brand .linkbtn{display:inline-block!important;margin:0 6px 0 0!important;font-size:11px;background:rgba(11,42,74,.86);color:#cfe3f7;border-radius:99px;padding:3px 9px;text-decoration:none}
-  .rail{bottom:auto!important;align-items:center}.rail .rh{display:none}
-  .rail button{padding:6px 10px;font-size:12px}
-  .bottom{gap:6px}
-  .bottom .row:first-child{flex-wrap:nowrap}
-  .seg{overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
-  .seg button{white-space:nowrap;font-size:12px;padding:6px 8px}
-  #reset{white-space:nowrap;font-size:12px;padding:6px 8px}
-  .timebar{padding:5px 10px}
-  #cyst{display:block!important;right:12px;left:auto;max-width:60%}
+  html,body{height:100%;overflow:hidden}
+  body{display:flex;flex-direction:column}
+  #nav{padding:4px 8px;gap:6px;overflow:visible;position:relative;z-index:30}
+  #nav>button[data-n]{display:none}
+  #nav b{margin-right:auto;font-size:14px}
+  #nav .vv-langsw{margin-left:0}
+  #nav .vv-langsw button{padding:4px 8px}
+  #menubtn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:34px;border-radius:9px;border:1px solid #D5DEE6;background:#fff;font-size:18px;color:#14202B;cursor:pointer;padding:0}
+  .menuwrap button{display:block!important;width:100%;text-align:left;padding:13px 18px!important;border-radius:0!important;border-bottom:1px solid #EEF3F8!important;font-size:15px!important}
+  #nav.open .menuwrap{display:block}
+  .menuwrap{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.25);max-height:70vh;overflow:auto}
+  #app{display:block;flex:1;min-height:0;position:relative}
+  #stage{position:absolute;inset:0}
+  #foot2{display:none}
+  #sheet #foot2{display:block;margin:18px -14px 0;border-top:1px solid #E3E8ED}
+  .brand{display:none}
+  .cities{top:8px!important;left:8px;right:8px;max-width:none;flex-wrap:nowrap;gap:6px}
+  .cities .qc,#gobtn{display:none}
+  .srch{flex:1;min-width:0}
+  #place{width:100%;height:40px;font-size:15px;border-radius:12px;padding:0 12px;background:rgba(11,42,74,.94)}
+  #locate{height:40px;border-radius:12px;padding:0 12px;white-space:nowrap}
+  #sugg{width:calc(100vw - 16px);max-height:55vh}
+  #sugg li{padding:11px 10px;font-size:14px}
+  .rail{top:56px!important;left:0;right:0;bottom:auto!important;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding:0 8px 4px;gap:6px;scrollbar-width:none;align-items:center}
+  .rail::-webkit-scrollbar,.seg::-webkit-scrollbar{display:none}
+  .rail .rh{display:none}
+  .rail button{min-width:0!important;flex:none;white-space:nowrap;padding:7px 12px;font-size:13px;border-radius:99px;margin-top:0!important}
+  #cyst{display:block!important;top:98px!important;right:8px;left:auto;max-width:70%}
   #cyst #cysttxt,#cyst .stormctl{display:none}
   .cyact{margin-top:0}
-  .zoomctl{bottom:auto;top:50%;transform:translateY(-50%)}
-  .zoomctl button{width:34px;height:34px}
+  .zoomctl{right:8px;top:150px;bottom:auto;transform:none}
+  .zoomctl button{width:38px;height:38px}
+  #zhome{display:block;font-size:17px}
+  .bottom{left:8px;right:8px;bottom:calc(var(--peek,190px) + 8px);gap:6px}
+  .bottom .row:first-child{flex-wrap:nowrap}
+  #reset{display:none}
+  .seg{overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+  .seg button{white-space:nowrap;font-size:12px;padding:6px 9px}
+  .timebar{max-width:none;padding:4px 10px;gap:8px}
+  .timebar output{min-width:0!important;font-size:12px}
+  #tl{display:none}
+  .legend{font-size:10.5px}.legend canvas{width:110px}
+  #toast{bottom:calc(var(--peek,190px) + 120px);max-width:92%}
+  /* bottom sheet */
+  #sheet{position:absolute;left:0;right:0;bottom:0;height:var(--sh,190px);background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.35);display:flex;flex-direction:column;z-index:8;transition:height .25s ease;touch-action:pan-y}
+  #sheet.drag{transition:none}
+  #sheetgrip{display:block;flex:none;height:22px;cursor:grab;touch-action:none;background:none;border:0;width:100%;padding:0}
+  #sheetgrip::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:#C9D4DF;margin:8px auto 0}
+  #sheet aside{border:0;overflow:auto;flex:1;min-height:0;padding:2px 14px 14px;overscroll-behavior:contain}
+  #sheet:not(.full) aside{overflow:hidden}
+  #sheet.full aside{overflow:auto}
+  aside h2{font-size:17px}
+  .sub{margin-bottom:8px}
+  .now{grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 10px}
+  .kv{padding:6px 7px}
+  .kv small{font-size:9.5px;letter-spacing:.03em}
+  .kv strong{font-size:17px}
+  .kv em{font-size:10.5px}
+  .kv .badge{font-size:10px;padding:1px 6px}
 }
 </style>
 
@@ -287,16 +331,17 @@ tr.cur td{background:#EAF2FD;font-weight:600}
       <div class="lg-bar"><i></i></div>
     </div>
   </div></div>
-<nav id="nav" aria-label="Main menu"><b><svg class="vv-logo" width="30" height="35" aria-hidden="true"><use href="#vv-mark"/></svg><i class="vv-wm">Vaan<span>vali</span><small class="vv-ta" lang="ta" data-keep>வான்வளி</small></i></b><button data-n="home">Home</button><button data-n="live">Live Weather</button><button data-n="forecast">Forecast</button><button data-n="rain">Rainfall</button><button data-n="maps">Weather Maps</button><button data-n="models">Model Comparison</button><button data-n="updates">Weather Updates</button><button data-n="about">About Us</button><button data-n="sources">Data Sources</button><span class="vv-langsw" role="group" aria-label="Language / மொழி / भाषा"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ta" lang="ta">தமிழ்</button><button type="button" data-lang="hi" lang="hi">हिन्दी</button></span></nav>
+<nav id="nav" aria-label="Main menu"><b><svg class="vv-logo" width="30" height="35" aria-hidden="true"><use href="#vv-mark"/></svg><i class="vv-wm">Vaan<span>vali</span><small class="vv-ta" lang="ta" data-keep>வான்வளி</small></i></b><button id="menubtn" type="button" aria-label="Menu" aria-expanded="false">☰</button><button data-n="home">Home</button><button data-n="live">Live Weather</button><button data-n="forecast">Forecast</button><button data-n="rain">Rainfall</button><button data-n="maps">Weather Maps</button><button data-n="models">Model Comparison</button><button data-n="updates">Weather Updates</button><button data-n="about">About Us</button><button data-n="sources">Data Sources</button><span class="vv-langsw" role="group" aria-label="Language / மொழி / भाषा"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ta" lang="ta">தமிழ்</button><button type="button" data-lang="hi" lang="hi">हिन्दी</button></span></nav>
 <div id="app">
   <div id="stage">
     <canvas id="globe" aria-label="Interactive globe showing India weather"></canvas>
     <div class="brand"><h1><svg class="vv-logo" width="38" height="44" aria-hidden="true"><use href="#vv-mark"/></svg><i class="vv-wm">Vaan<span>vali</span><small class="vv-ta" lang="ta" data-keep>வான்வளி</small></i></h1><p>Free weather for India · 10-day forecast and 60-day outlook</p></div>
     <div class="foot" id="foot"></div>
     <div class="rail" id="rail" role="group" aria-label="Weather layer"></div>
-    <div class="cities" id="cities"><div class="srch"><input id="place" class="chip" placeholder="Search any city, town or village" aria-label="Search a place" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg"><ul id="sugg" role="listbox" hidden data-keep></ul></div><button class="chip" id="gobtn">Go</button><button class="chip" id="locate">My location</button></div>
-    <div class="zoomctl" role="group" aria-label="Zoom"><button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">−</button><div id="zlvl" aria-hidden="true"></div></div>
+    <div class="cities" id="cities"><div class="srch"><input id="place" class="chip" placeholder="Search any city, town or village" aria-label="Search a place" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" enterkeyhint="search"><ul id="sugg" role="listbox" hidden data-keep></ul></div><button class="chip" id="gobtn">Go</button><button class="chip" id="locate" enterkeyhint="search">My location</button></div>
+    <div class="zoomctl" role="group" aria-label="Zoom"><button id="zhome" aria-label="Reset to India" title="Reset to India">⌂</button><button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">−</button><div id="zlvl" aria-hidden="true"></div></div>
     <div id="toast" role="status"></div>
+    <div id="osmattr" hidden>Street map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div>
     <div id="cyst"><div id="cysttxt"></div><div class="cyact" id="cyact"></div><div class="stormctl"><select id="stormsel" class="chip" aria-label="Storm"></select><button class="chip" id="stormplay">Replay storm</button></div></div>
     <div class="bottom">
       <div class="row">
@@ -360,6 +405,7 @@ tr.cur td{background:#EAF2FD;font-weight:600}
 <ul>
 <li>Cities, towns and villages: <b>GeoNames</b> (geonames.org, CC BY 4.0). Places that are not in the built-in list are looked up with the Open-Meteo place search.</li>
 <li>The exact forecast for a place you choose is fetched from <b>Open-Meteo.com</b> when you open it.</li>
+<li>Street map when you zoom in: <b>OpenStreetMap</b> tiles (© OpenStreetMap contributors, ODbL), loaded from tile.openstreetmap.org. Street maps show places as mapped by volunteers and are not survey documents.</li>
 </ul>
 <h3>Maps</h3>
 <ul>
@@ -423,7 +469,7 @@ const TRANGE={rain:[1,ND],tmin:[1,ND],evap:[1,ND],aqf:[0,4],ext_t:[0,7],ext_r:[0
 
 /* ---------- state ---------- */
 const S={layer:'temp',model:'ifs',t:0,lat:22,lon:81,R:0,zoom:1,sel:null,dragging:false,cyc:true,fly:null,zt:null,inert:null,moving:false};
-const ZMIN=.7,ZMAX=150;
+const ZMIN=.7,ZMAX=12000;  // about 1 km across a phone screen
 let W=0,H=0,dpr=1,cx=0,cy=0;
 
 /* ---------- field building ---------- */
@@ -555,6 +601,40 @@ function renderOverlay(scale){
   octx.putImageData(img,0,0);
 }
 
+/* ---------- street map: OpenStreetMap tiles that fade in when zoomed in (free, attribution required) ---------- */
+const TILE_URL=(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
+const TILES=new Map();let tileAlpha=0;
+function tileImg(z,x,y,load){const k=z+'/'+x+'/'+y;let t=TILES.get(k);
+  if(!t&&load){const im=new Image();t={im,ok:false,used:0};im.onload=()=>{t.ok=true;redraw(false)};im.onerror=()=>{t.bad=true};im.src=TILE_URL(z,x,y);TILES.set(k,t);
+    if(TILES.size>400){const old=[...TILES.entries()].sort((a,b)=>a[1].used-b[1].used).slice(0,100);old.forEach(([kk])=>TILES.delete(kk))}}
+  if(t)t.used=performance.now();return t}
+const t2lon=(x,z)=>x/2**z*360-180,t2lat=(y,z)=>{const n=Math.PI-2*Math.PI*y/2**z;return Math.atan(Math.sinh(n))/DEG};
+function tileZoom(){const mpp=6371000/S.R;return Math.log2(156543.03*Math.cos(S.lat*DEG)/mpp)}
+function drawTiles(){
+  const tzf=tileZoom();tileAlpha=Math.max(0,Math.min(1,(tzf-6.5)/1.5));
+  $('#osmattr').hidden=tileAlpha<=0;
+  if(tileAlpha<=0)return;
+  const tz=Math.max(0,Math.min(19,Math.round(tzf+.2))),n=2**tz;
+  // screen bounds in degrees (the whole screen is on the globe at these zooms)
+  let la0=90,la1=-90,lo0=180,lo1=-180;
+  for(const fx of [0,.5,1])for(const fy of [0,.5,1]){const g=unproj(W*fx,H*fy);if(!g)return;la0=Math.min(la0,g[0]);la1=Math.max(la1,g[0]);lo0=Math.min(lo0,g[1]);lo1=Math.max(lo1,g[1])}
+  if(lo1-lo0>180)return;
+  const lx=lon=>Math.floor((lon+180)/360*n),ly=lat=>{const r=lat*DEG;return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n)};
+  const x0=lx(lo0),x1=lx(lo1),y0=Math.max(0,ly(la1)),y1=Math.min(n-1,ly(la0));
+  if((x1-x0+1)*(y1-y0+1)>120)return;
+  ctx.save();ctx.globalAlpha=tileAlpha;ctx.imageSmoothingEnabled=true;
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+    const xx=((x%n)+n)%n;
+    const a=proj(t2lat(y,tz),t2lon(x,tz)),b=proj(t2lat(y,tz),t2lon(x+1,tz)),c=proj(t2lat(y+1,tz),t2lon(x,tz));
+    let t=tileImg(tz,xx,y,true),sx=0,sy=0,sw=256;
+    if(!t.ok){let d=1;t=null;for(;d<=5&&tz-d>=0;d++){const p=tileImg(tz-d,xx>>d,y>>d,false);if(p&&p.ok){t=p;break}}
+      if(!t)continue;const m=2**d;sw=256/m;sx=(xx%m)*sw;sy=(y%m)*sw}
+    ctx.setTransform(dpr*(b[0]-a[0])/256,dpr*(b[1]-a[1])/256,dpr*(c[0]-a[0])/256,dpr*(c[1]-a[1])/256,dpr*a[0],dpr*a[1]);
+    try{ctx.drawImage(t.im,sx,sy,sw,sw,-.4,-.4,256.8,256.8)}catch(e){}
+  }
+  ctx.restore();ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+
 /* ---------- geography ---------- */
 const LINES=DATA.lines; // [[ [lat,lon]... ], ...] country borders
 const INDIA=DATA.india; // polylines for India
@@ -580,7 +660,8 @@ const hit=(b)=>PLACED.some(a=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[
 function tag(x,y,txt,fg,bg,force){
   const w=ctx.measureText(txt).width+8,h=16;
   const spots=[[x+8,y-8],[x-8-w,y-8],[x-w/2,y-26],[x-w/2,y+10]];
-  for(const p of spots){const b=[p[0],p[1],w,h];if(!hit(b)||force){PLACED.push(b);ctx.fillStyle=bg;ctx.fillRect(b[0],b[1],w,h);ctx.fillStyle=fg;ctx.fillText(txt,b[0]+4,b[1]+8);return true}}
+  const fit=p=>[Math.max(4,Math.min(W-w-4,p[0])),Math.max(4,Math.min(H-h-4,p[1]))];
+  for(const p0 of spots){const p=force?fit(p0):p0,b=[p[0],p[1],w,h];if(!hit(b)||force){PLACED.push(b);ctx.fillStyle=bg;ctx.fillRect(b[0],b[1],w,h);ctx.fillStyle=fg;ctx.fillText(txt,b[0]+4,b[1]+8);return true}}
   return false;
 }
 const cyName=c=>c.name.replace(/-\d\d$/,'');
@@ -596,15 +677,25 @@ function stormIcon(x,y,r,col){
   for(let k=0;k<2;k++){ctx.beginPath();ctx.arc(0,0,r,k*Math.PI+.2,k*Math.PI+1.9);ctx.stroke()}
   ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,r*.35,0,7);ctx.fill();ctx.restore();
 }
+function repPos(r){
+  const c=r.c,n=c.track.length,f=Math.min(n-1,Math.max(0,(performance.now()-r.t0)/r.ms)),k=Math.floor(f),u=f-k,a=c.track[k],b=c.track[Math.min(n-1,k+1)];
+  const w=(a[2]!=null&&b[2]!=null)?a[2]+(b[2]-a[2])*u:(a[2]!=null?a[2]:b[2]);
+  const ta=utcToIst(a[3]),tb=utcToIst(b[3]),tm=ta&&tb?new Date(ta.getTime()+(tb-ta)*u):ta;
+  return {f,k,lat:a[0]+(b[0]-a[0])*u,lon:a[1]+(b[1]-a[1])*u,w,t:tm,fc:(u>0?b:a)[4]===0,done:f>=n-1};
+}
 function drawRep(){
-  const r=S.rep;if(!r)return;const c=r.c,col=ALERT[c.alert]||'#fff';
-  trackPath(c.track.slice(0,r.k+1),[],3.4,col);
-  const e=c.track[r.k],q=proj(e[0],e[1]);if(q[2]>0){
-    const t=(Date.now()/500)%1;ctx.strokeStyle=col;ctx.lineWidth=2;
-    for(let k=0;k<2;k++){ctx.globalAlpha=1-(t+k*.5)%1;ctx.beginPath();ctx.arc(q[0],q[1],8+((t+k*.5)%1)*22,0,7);ctx.stroke()}
-    ctx.globalAlpha=1;ctx.fillStyle=col;ctx.beginPath();ctx.arc(q[0],q[1],6,0,7);ctx.fill();
+  const r=S.rep;if(!r)return;const c=r.c,col=ALERT[c.alert]||'#fff',p=repPos(r),ko=lastObs(c);
+  const pts=c.track.slice(0,p.k+1).concat([[p.lat,p.lon]]);
+  trackPath(pts.slice(0,Math.min(pts.length,ko+1)).concat(p.k<ko?[[p.lat,p.lon]]:[]),[],3.4,col);
+  if(p.k>=ko&&c.track.length>ko+1)trackPath([c.track[ko]].concat(c.track.slice(ko+1,p.k+1),[[p.lat,p.lon]]),[6,5],2.6,'#fff');
+  const q=proj(p.lat,p.lon);if(q[2]>0){
+    stormIcon(q[0],q[1],9+Math.min(10,(p.w||60)/18),p.fc?'#fff':col);
     ctx.font='600 12px Inter,sans-serif';ctx.textBaseline='middle';
-    tag(q[0]+6,q[1],cyName(c)+' · step '+(r.k+1)+' of '+c.track.length+' · '+(e[2]!=null?Math.round(e[2]):c.wind)+' km/h peak','#fff','rgba(8,28,51,.85)',true)}
+    const when=p.t?fmtDay(p.t,-1)+' '+istHM(p.t)+' IST':'';
+    tag(q[0]+14,q[1],cyName(c)+(when?' · '+when:'')+(p.w!=null?' · '+Math.round(p.w)+' km/h':'')+(p.fc?' · FORECAST':''),'#fff',p.fc?'rgba(60,60,90,.92)':'rgba(8,28,51,.92)',true)}
+  if(r.follow&&!S.dragging&&!S.fly&&!S.zt){S.lat+=(p.lat-S.lat)*.08;let dl=p.lon-S.lon;S.lon=wrapLon(S.lon+dl*.08)}
+  if(p.done&&!r.endAt)r.endAt=performance.now();
+  if(r.endAt&&performance.now()-r.endAt>2500)stopRep();
 }
 let CYHIT=[];
 function drawCyc(){
@@ -684,10 +775,11 @@ function draw(){
   ctx.fillStyle='rgba(150,195,240,.2)';
   for(const ring of DATA.land){ctx.beginPath();let n=0;for(const pt of ring){const q=proj(pt[0],pt[1]);if(q[2]>-.02){n?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);n++}}ctx.fill()}
   graticule();
+  drawTiles();
   const busy=S.dragging||S.moving;
   if(overlayDirty)renderOverlay(S.layer==='sat'?(busy?.45:.9):(busy?.33:.6));
   
-  ctx.imageSmoothingEnabled=true;ctx.drawImage(off,0,0,W,H);
+  ctx.imageSmoothingEnabled=true;ctx.globalAlpha=1-.45*tileAlpha;ctx.drawImage(off,0,0,W,H);ctx.globalAlpha=1;
   // neighbours' outlines are clipped out of India's official area so no foreign line crosses it
   ctx.save();
   {const pts=DATA.indiaMain.map(pt=>proj(pt[0],pt[1]));
@@ -719,7 +811,7 @@ function labelValue(lat,lon,FV,un,nd){
   return '  '+(un.trim()==='%'||un.trim()==='°C'?v.toFixed(0)+un.trim():v.toFixed(nd?2:(Math.abs(v)<10?1:0))+(un.length<7?un:''));
 }
 function drawPlaces(){
-  SHOWN=[];if(S.R<180)return;
+  SHOWN=[];if(S.R<180||tileZoom()>12.5)return;
   ctx.font='500 11px Inter,sans-serif';ctx.textBaseline='middle';
   const FV=(S.layer==='sat'||S.layer==='aqf'&&!AQF)?null:isOcean(S.layer)?(GO?oceanField():null):field();
   const dk=S.model==='diff'&&['temp','rain','wind','cloud','tmin'].includes(S.layer)?'diff':S.layer,un=(RAMPS[dk]||{}).unit||'';
@@ -746,11 +838,11 @@ function frame(){
 function redraw(over){if(over)overlayDirty=true;S.dirty=true}
 
 /* ---------- sizing & input ---------- */
-function setR(){S.R=Math.min(W,H)*.46*S.zoom;const z=$('#zlvl');if(z)z.textContent=S.zoom<1.5?'':(S.zoom<10?S.zoom.toFixed(1):Math.round(S.zoom))+'×'}
+function setR(){S.R=Math.min(W,H)*.46*S.zoom;const z=$('#zlvl');if(z){const km=W/S.R*6371;z.textContent=S.zoom<3?'':km>=10?Math.round(km/(km>100?50:5))*(km>100?50:5)+' km':km.toFixed(1)+' km'}}
 function resize(){
   const r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,window.devicePixelRatio||1);
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
-  cx=W/2;cy=H*0.46;
+  cx=W/2;cy=innerWidth<=760?Math.max(140,(H-PEEK())*0.55):H*0.46;
   S.baseR=Math.min(W*.5,H*.5)*1.0;
   setR();layoutUI();
   redraw(true);
@@ -802,7 +894,7 @@ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 function setZoom(z){S.zoom=clampZ(z);setR();redraw(true)}
 cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();const dy=e.deltaMode===1?e.deltaY*30:e.deltaY;zoomAt(Math.exp(-Math.max(-300,Math.min(300,dy))*.0016),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 cv.addEventListener('dblclick',e=>{const r=cv.getBoundingClientRect();zoomAt(2.5,e.clientX-r.left,e.clientY-r.top)});
-$('#zin').onclick=()=>zoomAt(2,cx,cy);$('#zout').onclick=()=>zoomAt(.5,cx,cy);
+$('#zhome').onclick=()=>flyTo(22,81,2.3);$('#zin').onclick=()=>zoomAt(2,cx,cy);$('#zout').onclick=()=>zoomAt(.5,cx,cy);
 cv.tabIndex=0;cv.addEventListener('keydown',e=>{const k=e.key;if(k==='+'||k==='='){zoomAt(1.6,cx,cy)}else if(k==='-'){zoomAt(1/1.6,cx,cy)}else if(k.startsWith('Arrow')){const d=60;panBy(k==='ArrowLeft'?d:k==='ArrowRight'?-d:0,k==='ArrowUp'?d:k==='ArrowDown'?-d:0);redraw(true)}else return;e.preventDefault()});
 $('#reset').onclick=()=>flyTo(22,81,2.3);
 // tap: a storm, then a labelled place, then the nearest town to the tapped spot
@@ -817,7 +909,7 @@ function pick(px,py){
 function layoutUI(){
   const st=cv.parentElement.getBoundingClientRect(),br=document.querySelector('.brand').getBoundingClientRect(),ci=$('#cities'),rail=$('#rail'),cyb=$('#cyst');
   const phone=innerWidth<=760;
-  if(phone){ci.style.top=Math.round(br.bottom-st.top+6)+'px';rail.style.top=Math.round(ci.getBoundingClientRect().bottom-st.top+8)+'px';cyb.style.top=Math.round(rail.getBoundingClientRect().top-st.top+Math.min(rail.scrollHeight,60)+8)+'px'}
+  if(phone){ci.style.top='';rail.style.top='';cyb.style.top=''}
   else{ci.style.top='12px';rail.style.top=Math.round(br.bottom-st.top+12)+'px';cyb.style.top=Math.round(ci.getBoundingClientRect().bottom-st.top+12)+'px'}
   // map labels keep clear of these panels
   UIRECTS=[];
@@ -905,7 +997,7 @@ function select(lat,lon,name,near){
 }
 function selectPlace(c,fly){
   S.sel=[c[1],c[2]];S.name=c[0];S.selPlace=c;S.near=null;S.storm=null;
-  if(fly)flyTo(c[1],c[2],Math.max(S.zoom,30));
+  if(fly)flyTo(c[1],c[2],Math.max(S.zoom,250));
   panel();redraw(false);
 }
 function intro(){
@@ -913,7 +1005,7 @@ function intro(){
   <p class="note">Pick a place to compare today's physics forecast (ECMWF IFS, <span class="p">blue</span>) with ECMWF's AI model (AIFS, <span class="a">green</span>) over the next 10 days.</p>
   ${notes()}`;
 }
-function notes(){return `<p class="note">Place list from GeoNames (CC BY 4.0). Exact place forecasts and place search by Open-Meteo.com. Cyclone tracks from GDACS, checked every hour.</p><p class="note"><b>Data:</b> ECMWF IFS 0.25° and AIFS, NOAA GFS and DWD ICON via Open-Meteo; air quality from CAMS (Indian AQI from PM2.5 and PM10). A snapshot taken ${DATA.t0.replace('T',' ')} IST on a ${STEP}° grid, smoothed between points. Not an official forecast or warning: for official warnings and advisories follow the India Meteorological Department (mausam.imd.gov.in). Provided as is, free for the public, without warranty.</p><p class="note"><b>Credits:</b> weather data by Open-Meteo.com, ECMWF (CC BY 4.0), NOAA GFS and Deutscher Wetterdienst ICON (DWD, CC BY 4.0), air quality from Copernicus CAMS, imagery from NASA EOSDIS GIBS, cyclone data from GDACS, map outlines from Natural Earth and DataMeet. No accounts, cookies or tracking.</p>`}
+function notes(){return `<p class="note">Place list from GeoNames (CC BY 4.0). Exact place forecasts and place search by Open-Meteo.com. Cyclone tracks from GDACS, checked every hour. Street map © OpenStreetMap contributors.</p><p class="note"><b>Data:</b> ECMWF IFS 0.25° and AIFS, NOAA GFS and DWD ICON via Open-Meteo; air quality from CAMS (Indian AQI from PM2.5 and PM10). A snapshot taken ${DATA.t0.replace('T',' ')} IST on a ${STEP}° grid, smoothed between points. Not an official forecast or warning: for official warnings and advisories follow the India Meteorological Department (mausam.imd.gov.in). Provided as is, free for the public, without warranty.</p><p class="note"><b>Credits:</b> weather data by Open-Meteo.com, ECMWF (CC BY 4.0), NOAA GFS and Deutscher Wetterdienst ICON (DWD, CC BY 4.0), air quality from Copernicus CAMS, imagery from NASA EOSDIS GIBS, cyclone data from GDACS, map outlines from Natural Earth and DataMeet. No accounts, cookies or tracking.</p>`}
 const fmtLL=(lat,lon)=>Math.abs(lat).toFixed(2)+'°'+(lat<0?'S':'N')+', '+Math.abs(lon).toFixed(2)+'°'+(lon<0?'W':'E');
 const stateOf=p=>p&&p[3]>=0&&PL.states[p[3]]||'';
 function gridNow(o,lat,lon){
@@ -1017,6 +1109,7 @@ function stormPanel(c,fly){
   const dNow=utcToIst(e[3]);
   $('#side').innerHTML=`<h2>${cyName(c)}</h2>
   <div class="sub"><span>${c.current?'Active tropical cyclone':'Past tropical cyclone'}</span> · <span>GDACS alert</span> <span class="badge" style="background:${col}">${c.alert}</span></div>
+  <p style="margin:4px 0 10px"><button class="chip" id="stplay" style="background:#1E6FD9;color:#fff;border-color:#1E6FD9;font-weight:600;padding:7px 14px">${S.rep?'■ Stop':'▶ Play track and forecast'}</button></p>
   <div class="now">
    <div class="kv"><small>${c.current?'Wind now':'Peak wind'}</small><strong>${e[2]!=null&&c.current?Math.round(e[2]):c.wind}</strong> <em>km/h</em></div>
    <div class="kv"><small>Position</small><strong style="font-size:14px">${fmtLL(e[0],e[1])}</strong></div>
@@ -1088,6 +1181,7 @@ privacy:()=>`<h2 id="pgt">Privacy Policy</h2>
 <p>Vaanvali has no accounts, no cookies and no analytics, and it does not sell or share personal data.</p>
 <h3>Location</h3><p>If you press "My location", your browser asks for permission and gives the position to the page. The page uses it only on your device to show your forecast. It is not sent to our servers.</p>
 <h3>Forecasts for a place you choose</h3><p>When you open a place, your browser asks Open-Meteo (open-meteo.com) directly for that spot's forecast, sending only its coordinates rounded to about 1 km. When you search for a name that is not in the built-in place list, the name you typed is sent to the Open-Meteo place search. Open-Meteo receives your IP address, as any website you connect to does. None of this is sent to us.</p>
+<h3>Street map</h3><p>When you zoom in close, map pictures are loaded from the OpenStreetMap tile servers (tile.openstreetmap.org), which receive your IP address and the map area being viewed. OpenStreetMap's own privacy policy applies to those requests.</p>
 <h3>Saved settings</h3><p>Your chosen layer, model and default place are stored in your browser's local storage on your own device. You can clear them from the panel, or by clearing site data in your browser.</p>
 <h3>Technical data</h3><p>The host of the site may keep standard server logs (such as IP address and time) for security. If the site later adds accounts, alerts by phone or email, or analytics, this policy will be updated with notice and consent as required by the Digital Personal Data Protection Act, 2023.</p>
 <h3>Contact</h3><p>Privacy questions and complaints: tamil@sstechsalem.com.</p>`,
@@ -1211,7 +1305,7 @@ function searchPlaces(q){
 function nearestPlace(lat,lon){let best=null,bd=1e9;const cl=Math.cos(lat*DEG);
   for(const p of PL.list){const dy=p[1]-lat,dx=(p[2]-lon)*cl,d=dy*dy+dx*dx;if(d<bd){bd=d;best=p}}
   return best?{p:best,km:Math.sqrt(bd)*111.2}:null}
-function go(lat,lon,name){flyTo(lat,lon,Math.max(S.zoom,30));select(lat,lon,name)}
+function go(lat,lon,name){flyTo(lat,lon,Math.max(S.zoom,250));select(lat,lon,name)}
 /* search box with suggestions: local list first, Open-Meteo place search for villages not in the list */
 const SG=$('#sugg'),PI=$('#place');let SGI=[],SGK=-1,geoT=null,geoQ='';
 function taName(p){return p[5]?(p[5].split('|').find(a=>/[\u0B80-\u0BFF]/.test(a))||''):''}
@@ -1255,6 +1349,7 @@ $('#locate').onclick=()=>{
   if(!navigator.geolocation){toast('Location is not available in this view. Search for a place instead.');return}
   navigator.geolocation.getCurrentPosition(p=>{go(p.coords.latitude,p.coords.longitude,'My location');if(NOTIME(S.layer)){S.layer='temp';S.t=0;sync()}if(!playT)$('#play').click();toast('Playing the next 10 days for your location.')},()=>toast('Location was not allowed or is not available here. Search for a place instead.'),{timeout:8000,maximumAge:600000})};
 $('#side').addEventListener('click',e=>{
+  if(e.target.id==='stplay'&&S.storm){playStorm(S.storm);return}
   if(e.target.id==='savedef'&&S.sel){savePrefs({place:[S.sel[0],S.sel[1],S.name||'Saved place']});toast('Saved. This place opens first on this device.')}
   if(e.target.id==='clrdef'){try{localStorage.removeItem(PKEY)}catch(x){}toast('Preferences cleared on this device.')}});
 
@@ -1269,17 +1364,54 @@ $('#play').onclick=()=>{
 
 /* storm replay */
 const ssel=$('#stormsel');
-let repT=null;
-function stopRep(){if(repT){clearInterval(repT);repT=null}S.rep=null;$('#stormplay').textContent='Replay storm';redraw(true)}
-$('#stormplay').onclick=()=>{
-  if(repT){stopRep();return}
-  const c=DATA.cyc[+ssel.value];if(!c)return;let k=0;
-  S.rep={c,k:0};S.cyc=true;const cb=$('#cycbtn');cb&&cb.setAttribute('aria-pressed',true);
-  S.fly=null;S.zoom=Math.max(S.zoom,3);setR();
-  const step=()=>{S.rep.k=k;const q=c.track[k];S.lat=q[0];S.lon=q[1]+0;redraw(true);k++;if(k>=c.track.length){clearInterval(repT);repT=null;setTimeout(()=>{if(!repT){S.rep=null;$('#stormplay').textContent='Replay storm';redraw(true)}},2500)}};
-  step();repT=setInterval(step,900);$('#stormplay').textContent='Stop';};
+function stopRep(){S.rep=null;$('#stormplay').textContent='Replay storm';const b=document.getElementById('stplay');if(b)b.textContent='▶ Play track and forecast';redraw(true)}
+function playStorm(c){
+  if(S.rep){stopRep();return}
+  if(!c||!c.track||c.track.length<2){toast('This storm has only one position, so there is no track to play.');return}
+  S.cyc=true;const cb=$('#cycbtn');cb&&cb.setAttribute('aria-pressed',true);
+  const e=c.track[0];flyTo(e[0],e[1],Math.max(Math.min(S.zoom,8),4),700);
+  S.rep={c,t0:performance.now()+800,ms:Math.max(450,Math.min(1100,12000/c.track.length)),follow:true,endAt:0};
+  $('#stormplay').textContent='Stop';const b=document.getElementById('stplay');if(b)b.textContent='■ Stop';
+  if(MQ.matches)setSheet('peek');
+}
+$('#stormplay').onclick=()=>playStorm(DATA.cyc[+ssel.value]);
+cv.addEventListener('pointerdown',()=>{if(S.rep)S.rep.follow=false});
 
 /* init */
+/* phone: bottom sheet (peek / half / full) and menu */
+const SHEET=document.createElement('div');SHEET.id='sheet';
+const GRIP=document.createElement('button');GRIP.id='sheetgrip';GRIP.type='button';GRIP.setAttribute('aria-label','Show more forecast');SHEET.appendChild(GRIP);
+const SIDE=$('#side'),FOOT=$('#foot2'),APP=$('#app'),MQ=matchMedia('(max-width:760px)');
+let sheetState='peek';
+function PEEK(){return Math.min(230,Math.max(170,innerHeight*.24))}
+function sheetH(st){const H=APP.clientHeight;return st==='full'?H-6:st==='half'?Math.round(H*.55):PEEK()}
+function setSheet(st){sheetState=st;SHEET.style.setProperty('--sh',sheetH(st)+'px');SHEET.classList.toggle('full',st==='full');
+  GRIP.setAttribute('aria-label',st==='peek'?'Show more forecast':'Show less');if(st==='peek')SIDE.scrollTop=0}
+function phoneMode(){
+  if(MQ.matches){if(SIDE.parentElement!==SHEET){APP.appendChild(SHEET);SHEET.appendChild(SIDE);SIDE.appendChild(FOOT)}document.documentElement.style.setProperty('--peek',PEEK()+'px');setSheet(sheetState)}
+  else if(SIDE.parentElement===SHEET){APP.appendChild(SIDE);document.body.appendChild(FOOT);SHEET.remove()}
+}
+// the footer lives inside the sheet on phones, so re-attach it whenever the panel is redrawn
+new MutationObserver(()=>{if(MQ.matches&&FOOT.parentElement!==SIDE)SIDE.appendChild(FOOT)}).observe(SIDE,{childList:true});
+MQ.addEventListener('change',()=>{phoneMode();resize()});addEventListener('resize',()=>{if(MQ.matches){document.documentElement.style.setProperty('--peek',PEEK()+'px');setSheet(sheetState)}});
+{let y0=0,h0=0,dragging=false,moved=0;
+ GRIP.addEventListener('pointerdown',e=>{GRIP.setPointerCapture(e.pointerId);dragging=true;moved=0;y0=e.clientY;h0=SHEET.getBoundingClientRect().height;SHEET.classList.add('drag')});
+ GRIP.addEventListener('pointermove',e=>{if(!dragging)return;const d=y0-e.clientY;moved=Math.max(moved,Math.abs(d));SHEET.style.setProperty('--sh',Math.max(PEEK()*.7,Math.min(APP.clientHeight-6,h0+d))+'px')});
+ const end=e=>{if(!dragging)return;dragging=false;SHEET.classList.remove('drag');
+   if(moved<6){setSheet(sheetState==='peek'?'half':sheetState==='half'?'full':'peek');return}
+   const h=SHEET.getBoundingClientRect().height,opts=['peek','half','full'];let best='peek',bd=1e9;for(const o of opts){const dd=Math.abs(sheetH(o)-h);if(dd<bd){bd=dd;best=o}}setSheet(best)};
+ GRIP.addEventListener('pointerup',end);GRIP.addEventListener('pointercancel',end);}
+// on a phone, a pull-down at the top of the full sheet shrinks it back
+SIDE.addEventListener('scroll',()=>{},{passive:true});
+const NAV=$('#nav'),MB=$('#menubtn');
+{const w=document.createElement('div');w.className='menuwrap';const extra=[['Seasonal safety and awareness',()=>$('#safety').classList.add('open')]];
+ NAV.querySelectorAll('button[data-n]').forEach(b=>w.appendChild(b));
+ for(const [t,f] of extra){const b=document.createElement('button');b.className='menux';b.textContent=t;b.onclick=f;w.appendChild(b)}
+ NAV.appendChild(w);
+ MB.onclick=e=>{e.stopPropagation();const o=NAV.classList.toggle('open');MB.setAttribute('aria-expanded',o);MB.textContent=o?'✕':'☰'};
+ w.addEventListener('click',()=>{NAV.classList.remove('open');MB.setAttribute('aria-expanded','false');MB.textContent='☰'});
+ document.addEventListener('click',e=>{if(NAV.classList.contains('open')&&!NAV.contains(e.target)){NAV.classList.remove('open');MB.textContent='☰'}});}
+phoneMode();
 cycStatus();
 resize();
 S.zoom=2.3;setR();

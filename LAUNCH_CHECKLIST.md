@@ -15,6 +15,7 @@ A lawyer should review the final Terms, Privacy and Disclaimer text.
 7. Add Hindi and Tamil versions of the "not official" notice.
 8. Satellite images, the 60-day outlook, soil moisture, evaporation, dust and gases do not refresh automatically yet. The page shows the snapshot date for them. (Cyclone tracks now refresh every hour and ocean wind every 6 hours.)
 9. Privacy text now says that the exact place forecast and place search go from the visitor's browser to Open-Meteo. Include this in the lawyer's review.
+11. **Street map boundaries.** The OpenStreetMap street map shows borders as OpenStreetMap maps them, which in Jammu and Kashmir, Ladakh and Arunachal Pradesh is not the boundary claimed by the Government of India. Before public launch, either limit the street map to zooms where no international border shows, or use a tile source with the official boundary (for example ISRO Bhuvan or a licensed Indian provider). OSM's free tile servers are also only for light use.
 10. Open-Meteo free limit is 10,000 calls a day. The workflow uses about 1,600 calls per forecast run (4 runs a day). Visitors' place forecasts count against each visitor's own address, not yours.
 
 ## Never do
