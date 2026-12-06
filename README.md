@@ -23,6 +23,8 @@ The workflow runs every hour.
 - Phones: full-screen map, search bar and layer chips on top, a ☰ menu for the pages, and the forecast in a bottom sheet (tap or drag the grip: peek, half, full). The footer is at the end of the sheet.
 - Storms: "▶ Play track and forecast" in a storm's panel (and "Replay storm" on desktop) moves the storm smoothly along its observed track, then its forecast track, with date, time and wind. The map follows it until you drag.
 - Street map: when you zoom in past state level, OpenStreetMap tiles fade in under the weather colours. Zoom goes down to about 1 km across a phone screen (the km scale shows under the zoom buttons). Tiles come from tile.openstreetmap.org (free, attribution shown on the map). Their tile policy is for light use: if the site gets heavy traffic, switch `TILE_URL` in app.html to a paid or self-hosted tile service.
+- Windy-style view: town names with the value underneath, the street map shaded into the weather colours, a centre crosshair on phones with a live reading (tap it for that point's forecast), and the value under the mouse on desktop.
+- Storm swirl: around active storms (and during playback) the wind colours and particles follow an idealised cyclone vortex (Holland profile) built from the GDACS position and wind. The storm panel says it is an illustration, not a forecast wind map.
 
 ## Set up
 1. Create a GitHub repository, put these files in it, push.
