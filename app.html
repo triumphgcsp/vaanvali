@@ -800,7 +800,7 @@ function up(e){
 }
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 function setZoom(z){S.zoom=clampZ(z);setR();redraw(true)}
-cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();const dy=e.deltaMode===1?e.deltaY*30:e.deltaY;zoomAt(Math.exp(-Math.max(-300,Math.min(300,dy))*.0022),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();const dy=e.deltaMode===1?e.deltaY*30:e.deltaY;zoomAt(Math.exp(-Math.max(-300,Math.min(300,dy))*.0016),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 cv.addEventListener('dblclick',e=>{const r=cv.getBoundingClientRect();zoomAt(2.5,e.clientX-r.left,e.clientY-r.top)});
 $('#zin').onclick=()=>zoomAt(2,cx,cy);$('#zout').onclick=()=>zoomAt(.5,cx,cy);
 cv.tabIndex=0;cv.addEventListener('keydown',e=>{const k=e.key;if(k==='+'||k==='='){zoomAt(1.6,cx,cy)}else if(k==='-'){zoomAt(1/1.6,cx,cy)}else if(k.startsWith('Arrow')){const d=60;panBy(k==='ArrowLeft'?d:k==='ArrowRight'?-d:0,k==='ArrowUp'?d:k==='ArrowDown'?-d:0);redraw(true)}else return;e.preventDefault()});
