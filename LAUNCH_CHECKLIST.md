@@ -1,0 +1,20 @@
+# Vaanvali launch checklist (read before telling the public)
+
+The site works as it is and is safe to put online for testing. Before you promote it to the public, close these items.
+A lawyer should review the final Terms, Privacy and Disclaimer text.
+
+## Must do
+1. **Official India boundary.** The terms say the map shows India "as claimed by the Government of India", but the outlines come from Natural Earth and DataMeet. Replace them with the Survey of India outline, including all of Jammu and Kashmir, Ladakh and Arunachal.
+2. **Open-Meteo licence.** The free tier is for non-commercial use. Ask Open-Meteo in writing whether a free, ad-free site run by a company qualifies, or take their paid plan.
+3. **Company details.** Add the registered office address and CIN (Corporate Identity Number) of SSTECH SALEM COMMERCIAL PRIVATE LIMITED to Contact Us and the footer.
+4. **Grievance officer.** Name a person and give timelines (for example, acknowledged within 48 hours, resolved within 15 days).
+5. **Trademark and domain.** Search IP India (classes 9 and 42) for "Vaanvali". As of 29 Nov 2026 a web search found no clash, and vaanvali.in and vaanvali.com looked unregistered. Buy them at a registrar, then set the custom domain under Settings > Pages.
+
+## Should do
+6. Add a "last updated" date to the Terms, Privacy and Disclaimer pages.
+7. Add Hindi and Tamil versions of the "not official" notice.
+8. Satellite images, cyclone tracks, the 60-day outlook, soil moisture, evaporation, dust and gases do not refresh automatically yet. The page shows the snapshot date for them.
+
+## Never do
+- Never show a past cyclone as live, use government names, logos or red/orange/yellow warning colours, or put a map of India in the logo without the official boundary.
+- [ ] Native-speaker and lawyer review of Tamil and Hindi legal/safety text (see i18n_review.csv)
