@@ -13,7 +13,9 @@ A lawyer should review the final Terms, Privacy and Disclaimer text.
 ## Should do
 6. Add a "last updated" date to the Terms, Privacy and Disclaimer pages.
 7. Add Hindi and Tamil versions of the "not official" notice.
-8. Satellite images, cyclone tracks, the 60-day outlook, soil moisture, evaporation, dust and gases do not refresh automatically yet. The page shows the snapshot date for them.
+8. Satellite images, the 60-day outlook, soil moisture, evaporation, dust and gases do not refresh automatically yet. The page shows the snapshot date for them. (Cyclone tracks now refresh every hour and ocean wind every 6 hours.)
+9. Privacy text now says that the exact place forecast and place search go from the visitor's browser to Open-Meteo. Include this in the lawyer's review.
+10. Open-Meteo free limit is 10,000 calls a day. The workflow uses about 1,600 calls per forecast run (4 runs a day). Visitors' place forecasts count against each visitor's own address, not yours.
 
 ## Never do
 - Never show a past cyclone as live, use government names, logos or red/orange/yellow warning colours, or put a map of India in the logo without the official boundary.

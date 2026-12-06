@@ -1,7 +1,7 @@
 name: Refresh Vaanvali data
 on:
   schedule:
-    - cron: '30 */6 * * *'   # every 6 hours (UTC)
+    - cron: '20 * * * *'   # every hour (UTC): cyclones every hour, forecasts when they are 5.5 hours old
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -9,7 +9,7 @@ permissions:
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,8 +19,29 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: python refresh.py data_snapshot.json data_live.json
-      - run: python build.py data_live.json
+      # the last good forecast file is kept in the Actions cache between runs
+      - uses: actions/cache/restore@v4
+        with:
+          path: data_live.json
+          key: vaanvali-data-${{ github.run_id }}
+          restore-keys: vaanvali-data-
+      - name: Forecasts (Open-Meteo), only when the cached ones are older than 5.5 hours
+        id: fc
+        run: |
+          before=$(sha1sum data_live.json 2>/dev/null || echo none)
+          python refresh.py data_snapshot.json data_live.json --max-age 330 || echo "Forecast refresh failed; the previous forecasts stay online."
+          after=$(sha1sum data_live.json 2>/dev/null || echo none)
+          [ "$before" != "$after" ] && echo "changed=true" >> "$GITHUB_OUTPUT" || true
+      - name: Cyclones (GDACS)
+        run: python cyclones.py cyclones.json
+      - name: Build the site
+        run: |
+          if [ -f data_live.json ]; then python build.py data_live.json; else python build.py data_snapshot.json; fi
+      - if: steps.fc.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: data_live.json
+          key: vaanvali-data-${{ github.run_id }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }

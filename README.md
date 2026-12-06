@@ -3,12 +3,21 @@
 Rebuilds the site every 6 hours with fresh forecasts and publishes it on GitHub Pages (free).
 
 ## What refreshes automatically
-- ECMWF IFS, ECMWF AIFS, NOAA GFS, DWD ICON forecasts (10 days, India grid)
-- Air quality PM2.5 and PM10 (CAMS, via Open-Meteo)
+The workflow runs every hour.
+- Every hour: cyclone tracks over the Indian Ocean from GDACS (`cyclones.py` writes `cyclones.json`). An open page re-reads `cyclones.json` every 10 minutes, so a new storm appears without a reload.
+- When the cached forecasts are 5.5 hours old (about every 6 hours): ECMWF IFS, ECMWF AIFS, NOAA GFS, DWD ICON forecasts (10 days, India grid), air quality PM2.5 and PM10, and ocean wind, gusts, pressure and wave height on a 2.5 degree Indian Ocean grid (`refresh.py`). The last good forecast file is kept in the Actions cache between runs.
+- Live in the visitor's browser: when someone opens a place, the exact forecast for that spot (ECMWF IFS and AIFS, hourly for 72 hours and daily for 10 days) comes straight from Open-Meteo. Place search uses the built-in list first and the Open-Meteo place search for anything not in it.
 
 ## What does NOT refresh yet (kept from the saved snapshot)
-- Satellite images, cyclone tracks, 60-day outlook, soil moisture, evaporation, dust and gases, pollution forecast
+- Satellite images, 60-day outlook, soil moisture, evaporation, dust and gases, pollution forecast
   These need their own fetch steps. The page shows the snapshot date for them.
+
+## All-India places, zoom and ocean view (added 6 Dec 2026)
+- `places.json`: 7,094 cities, towns and villages in India (GeoNames, population 500+, CC BY 4.0) with state, population, and Tamil and Hindi names where GeoNames has them. Rebuild it with `tools/make_places.py` (see the comment at the top of that file).
+- Search finds old names too (Madras, Bombay, Trichy, Ooty...) and Tamil or Hindi spellings.
+- The map zooms from the whole globe down to about 150 km across (scroll, pinch, double-click, the + and − buttons, or the + and − keys). Town names appear as you zoom in, largest first, without overlapping. Tap a name or any spot to open its forecast.
+- "Ocean and cyclones" layers: ocean wind with moving particles, and wave height. Active storms show a spinning marker, the observed track and the forecast track. "Follow storm" opens the storm's details.
+- The page now has a mobile viewport, so phones get the phone layout (search at the top, the page scrolls to the footer).
 
 ## Set up
 1. Create a GitHub repository, put these files in it, push.

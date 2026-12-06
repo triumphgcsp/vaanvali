@@ -10,7 +10,7 @@ You need: a free GitHub account, and the files from this folder on your computer
 ## Part 2: Upload the files
 1. On the new empty repository page, click "uploading an existing file".
 2. Unzip `vaanvali-live.zip` on your computer. Open the folder.
-3. Select ALL files inside (app.html, build.py, refresh.py, data_snapshot.json, cyc.json, sats2.json, README.md, DEPLOY_STEPS.md, LAUNCH_CHECKLIST.md). Do not upload the `.github` folder here; Part 3 does that by hand and drag them into the GitHub page. Wait until the upload finishes.
+3. Select ALL files inside (app.html, build.py, refresh.py, cyclones.py, cyclones.json, places.json, data_snapshot.json, sats2.json, i18n_data.json, README.md, DEPLOY_STEPS.md, LAUNCH_CHECKLIST.md). Do not upload the `.github` folder here; Part 3 does that by hand and drag them into the GitHub page. Wait until the upload finishes.
 4. Click "Commit changes".
 
 ## Part 3: Add the refresh program (a hidden folder, so do it by hand)
@@ -28,7 +28,7 @@ You need: a free GitHub account, and the files from this folder on your computer
 2. Click "Refresh Vaanvali data" on the left, then "Run workflow", then the green "Run workflow" button.
 3. Wait 10 to 20 minutes (it downloads weather for 169 points). A green tick means done. A red cross means open it and send me the error text.
 4. Your website address is shown under Settings > Pages. It looks like `https://YOURNAME.github.io/vaanvali/`.
-5. Open the address. The 3D Vaanvali intro plays once, then the map appears. After this the data updates by itself every 6 hours.
+5. Open the address. The 3D Vaanvali intro plays once, then the map appears. After this the workflow runs every hour: cyclones are checked every hour and forecasts are downloaded again about every 6 hours.
 
 ## Later: your own domain (optional)
 Settings > Pages > Custom domain. Type your domain, then add the DNS record GitHub shows at your domain provider. HTTPS turns on by itself.
