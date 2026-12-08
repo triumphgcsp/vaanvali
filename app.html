@@ -73,8 +73,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #probe b{font:700 15px var(--font-d)}#probe #prf{color:#FFC24A;font-weight:600}
 #probe.hov{transform:none;pointer-events:none}#probe.hov #prf{display:none}
 #zlvl{font-size:10.5px;color:var(--fg);text-align:center;text-shadow:0 1px 2px #000}
-#osmattr{position:absolute;right:8px;bottom:4px;font-size:10.5px;background:rgba(255,255,255,.85);color:#14202B;padding:1px 6px;border-radius:4px;z-index:5}#osmattr a{color:#1E6FD9}
-@media (max-width:760px){#osmattr{bottom:calc(var(--peek,190px) + 2px)}}
+#satattr,#osmattr{position:absolute;right:8px;bottom:4px;font-size:10.5px;background:rgba(255,255,255,.85);color:#14202B;padding:1px 6px;border-radius:4px;z-index:5}#osmattr a{color:#1E6FD9}
+@media (max-width:760px){#satattr,#osmattr{bottom:calc(var(--peek,190px) + 2px)}}
 .cyact{margin-top:6px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
 .cyact button{border-color:#ff8a5a}
 .meteo{width:100%;height:auto;display:block;margin:4px 0 10px}
@@ -134,6 +134,8 @@ td{padding:6px 4px;border-top:1px solid var(--line);text-align:right;white-space
 #nav button:hover,#nav button:focus-visible{background:#EEF3F8}
 #pg{position:fixed;inset:0;background:rgba(5,6,20,.72);display:none;align-items:center;justify-content:center;z-index:70;padding:16px}
 #pg.open{display:flex}
+#stage.satm .brand,#stage.satm .legend,#stage.satm #cyst,#stage.satm .rh,#stage.satm #satrow label,#stage.satm #zlvl{text-shadow:0 1px 3px #000,0 0 2px #000}
+#pg .ens-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}#pg .ens-kv{background:#F3F6F9;border-radius:10px;padding:8px 10px}#pg .ens-kv small{display:block;color:#5C6B7A;font-size:11px;letter-spacing:.04em;text-transform:uppercase}#pg .ens-kv strong{font:700 18px var(--font-d)}#pg .ens-kv em{font-style:normal;color:#5C6B7A;font-size:12px}#pg .ens-q{background:#F3F6F9;border-left:3px solid #8a4f9e;padding:8px 12px;margin:6px 0 0;border-radius:6px}#pg .ens-btns{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}#pg .ens-btns .chip{background:#1E6FD9;color:#fff;border-color:#1E6FD9}#pg .ens-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:#5C6B7A}#pg .ens-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}#pg .ens-scroll{overflow-x:auto}#pg .ens-t{border-collapse:collapse;font-size:12.5px;min-width:100%}#pg .ens-t th,#pg .ens-t td{padding:4px 8px;border-bottom:1px solid #E3E8ED;text-align:right;white-space:nowrap}#pg .ens-t th:first-child,#pg .ens-t td:first-child{text-align:left}#pg .ens-ul li{margin:5px 0}
 #pg .card{background:#fff;border:1px solid #E3E8ED;border-radius:14px;max-width:820px;width:100%;max-height:90vh;overflow:auto;padding:20px 22px;color:#14202B}
 #pg h2{font:700 20px var(--font-d);margin:0 0 4px}#pg h3{font:700 14px var(--font-d);margin:14px 0 4px;color:#1E6FD9}
 #pg p,#pg li{font-size:13px}#pg .x{float:right}#pg a{color:#1E6FD9}
@@ -334,17 +336,17 @@ tr.cur td{background:#EAF2FD;font-weight:600}
       <div class="lg-bar"><i></i></div>
     </div>
   </div></div>
-<nav id="nav" aria-label="Main menu"><b><svg class="vv-logo" width="30" height="35" aria-hidden="true"><use href="#vv-mark"/></svg><i class="vv-wm">Vaan<span>vali</span><small class="vv-ta" lang="ta" data-keep>வான்வளி</small></i></b><button id="menubtn" type="button" aria-label="Menu" aria-expanded="false">☰</button><button data-n="home">Home</button><button data-n="live">Live Weather</button><button data-n="forecast">Forecast</button><button data-n="rain">Rainfall</button><button data-n="maps">Weather Maps</button><button data-n="models">Model Comparison</button><button data-n="updates">Weather Updates</button><button data-n="about">About Us</button><button data-n="sources">Data Sources</button><span class="vv-langsw" role="group" aria-label="Language / மொழி / भाषा"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ta" lang="ta">தமிழ்</button><button type="button" data-lang="hi" lang="hi">हिन्दी</button></span></nav>
+<nav id="nav" aria-label="Main menu"><b><svg class="vv-logo" width="30" height="35" aria-hidden="true"><use href="#vv-mark"/></svg><i class="vv-wm">Vaan<span>vali</span><small class="vv-ta" lang="ta" data-keep>வான்வளி</small></i></b><button id="menubtn" type="button" aria-label="Menu" aria-expanded="false">☰</button><button data-n="home">Home</button><button data-n="live">Live Weather</button><button data-n="forecast">Forecast</button><button data-n="rain">Rainfall</button><button data-n="maps">Weather Maps</button><button data-n="models">Model Comparison</button><button data-n="enso">El Niño</button><button data-n="updates">Weather Updates</button><button data-n="about">About Us</button><button data-n="sources">Data Sources</button><span class="vv-langsw" role="group" aria-label="Language / மொழி / भाषा"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ta" lang="ta">தமிழ்</button><button type="button" data-lang="hi" lang="hi">हिन्दी</button></span></nav>
 <div id="app">
   <div id="stage">
     <canvas id="globe" aria-label="Interactive globe showing India weather"></canvas>
-    <div class="brand"><h1><svg class="vv-logo" width="38" height="44" aria-hidden="true"><use href="#vv-mark"/></svg><i class="vv-wm">Vaan<span>vali</span><small class="vv-ta" lang="ta" data-keep>வான்வளி</small></i></h1><p>Free weather for India · 10-day forecast and 60-day outlook</p></div>
+    <div class="brand"><h1><svg class="vv-logo" width="38" height="44" aria-hidden="true"><use href="#vv-mark"/></svg><i class="vv-wm">Vaan<span>vali</span><small class="vv-ta" lang="ta" data-keep>வான்வளி</small></i></h1><p>Free weather for India and the world · 10-day forecast and 60-day outlook</p></div>
     <div class="foot" id="foot"></div>
     <div class="rail" id="rail" role="group" aria-label="Weather layer"></div>
     <div class="cities" id="cities"><div class="srch"><input id="place" class="chip" placeholder="Search any city, town or village" aria-label="Search a place" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" enterkeyhint="search"><ul id="sugg" role="listbox" hidden data-keep></ul></div><button class="chip" id="gobtn">Go</button><button class="chip" id="locate" enterkeyhint="search">My location</button></div>
     <div class="zoomctl" role="group" aria-label="Zoom"><button id="zhome" aria-label="Reset to India" title="Reset to India">⌂</button><button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">−</button><div id="zlvl" aria-hidden="true"></div></div>
     <div id="toast" role="status"></div>
-    <div id="osmattr" hidden>Street map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div>
+    <div id="satattr" hidden></div><div id="osmattr" hidden>Street map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div>
     <div id="cyst"><div id="cysttxt"></div><div class="cyact" id="cyact"></div><div class="stormctl"><select id="stormsel" class="chip" aria-label="Storm"></select><button class="chip" id="stormplay">Replay storm</button></div></div>
     <div class="bottom">
       <div class="row">
@@ -400,7 +402,9 @@ tr.cur td{background:#EAF2FD;font-weight:600}
 </ul>
 <h3>Satellite and cyclones</h3>
 <ul>
-<li>Satellite imagery: <b>NASA Worldview / EOSDIS GIBS</b>.</li>
+<li>Satellite imagery: <b>NASA EOSDIS GIBS</b> (daily VIIRS and MODIS pictures, MODIS flood product, GPM IMERG rain, NDVI, land surface temperature, night lights), loaded live from gibs.earthdata.nasa.gov. NASA imagery is free to use with credit.</li>
+<li>Sharp photo map: <b>Esri World Imagery</b> (Esri, Maxar, Earthstar Geographics), loaded from server.arcgisonline.com. Its pictures are a mosaic of older images, not today's view.</li>
+<li>El Niño: <b>NOAA Climate Prediction Center</b> (Relative Oceanic Niño Index, weekly Niño-3.4, ENSO discussion) and the <b>ECMWF SEAS5</b> seasonal forecast via Open-Meteo.com (CC BY 4.0). Background facts from the India Meteorological Department and the World Meteorological Organization.</li>
 <li>Cyclone tracks: <b>Global Disaster Alert and Coordination System (GDACS)</b>, a European Commission and United Nations service. Tracks are indicative. Official cyclone warnings are issued by the India Meteorological Department.</li>
 <li>Cyclone tracks are checked every hour. Ocean wind, gusts and wave height over the Indian Ocean come from Open-Meteo (ECMWF and its marine wave model) and refresh about every 6 hours.</li>
 </ul>
@@ -425,7 +429,6 @@ tr.cur td{background:#EAF2FD;font-weight:600}
 </div></div>
 
 <script>
-const SATLIST = __SATS__;
 const DATA = __DATA__;
 (function(){
 const NX=13,NY=13,LAT0=6,LON0=67,STEP=2.5;
@@ -445,10 +448,12 @@ const RAMPS={
  aqi:{r:ramp([[0,70,190,110,.7],[50,70,190,110,.75],[100,235,220,70,.8],[200,250,160,50,.85],[300,235,80,60,.9],[400,170,40,110,.92],[500,110,20,70,.95]]),min:0,max:500,unit:'',label:'Air quality (Indian AQI)'},
  diff:{r:ramp([[-6,47,190,90,.9],[-1,47,190,90,.15],[0,200,210,230,0],[1,60,130,235,.15],[6,60,130,235,.9]]),min:-6,max:6,unit:'',label:'Model difference'}
 };
-const LAYERS=[['Weather'],['temp','Temperature'],['tmin','Winter and night cold'],['rain','Rain'],['wind','Wind and direction'],['cloud','Cloud'],['humid','Humidity'],['evap','Evaporation'],
+const LAYERS=[['Weather'],['temp','Temperature'],['tmin','Winter and night cold'],['rain','Rain'],['rcloud','Rain clouds, moving'],['wind','Wind and direction'],['cloud','Cloud'],['humid','Humidity'],['evap','Evaporation'],
  ['Air quality'],['aqi','Air quality now'],['aqf','Pollution forecast'],['dust','Dust'],['co','Carbon monoxide'],
- ['Land and sky'],['sat','Satellite'],['soil','Soil moisture'],
+ ['Satellite and damage'],['sat','Satellite view'],
+ ['Land and sky'],['soil','Soil moisture'],
  ['Outlook'],['ext_t','60-day temp'],['ext_r','60-day rain'],
+ ['El Niño outlook'],['enso_r','Rain vs normal (months)'],['enso_t','Temperature vs normal (months)'],
  ['Ocean and cyclones'],['ocean','Ocean wind and storms'],['waves','Wave height']];
 const SOILNOTE='Model estimate (ECMWF via Open-Meteo), not a satellite or field measurement.';
 RAMPS.soil={r:ramp([[0,200,150,80,.85],[.12,230,200,110,.85],[.25,110,200,150,.85],[.38,50,150,220,.9],[.5,40,80,200,.95]]),min:0,max:.5,unit:' m³/m³',label:'Soil moisture, 3 to 9 cm depth (model)'};
@@ -462,13 +467,20 @@ RAMPS.aqf=RAMPS.aqi;
 RAMPS.ext_t=Object.assign({},RAMPS.temp,{label:'60-day outlook, weekly mean temperature'});
 RAMPS.ext_r=Object.assign({},RAMPS.rain,{max:100,label:'60-day outlook, weekly rain total'});
 RAMPS.sat={label:'Satellite',min:0,max:0,unit:''};
+RAMPS.rcloud=Object.assign({},RAMPS.cloud,{label:'Rain clouds'});
+// El Niño seasonal outlook (ECMWF SEAS5): brown = drier than normal, teal/blue = wetter; blue = cooler, plum = warmer
+RAMPS.enso_r={r:ramp([[0,140,90,40,.9],[50,185,135,70,.8],[80,215,190,130,.45],[95,230,230,230,.05],[105,230,230,230,.05],[120,110,200,190,.45],[150,40,160,190,.8],[200,30,80,190,.92]]),min:0,max:200,unit:'%',label:'Rain compared with normal (100% = normal)'};
+RAMPS.enso_t={r:ramp([[-3,40,80,200,.9],[-1.5,90,140,220,.7],[-.3,200,210,230,.05],[.3,220,200,220,.05],[1,170,110,180,.6],[2,135,60,150,.85],[3,100,30,110,.95]]),min:-3,max:3,unit:'°C',label:'Temperature compared with normal'};
 RAMPS.ocean={r:ramp([[0,70,110,210,.35],[20,60,170,220,.6],[40,90,210,140,.7],[62,245,220,90,.8],[89,250,140,50,.88],[118,230,60,70,.92],[166,180,40,150,.95],[221,120,20,90,.97]]),min:0,max:200,unit:' km/h',label:'Ocean wind (storm strength from 62 km/h)'};
 RAMPS.waves={r:ramp([[0,60,110,200,.25],[1,60,170,220,.6],[2,90,210,170,.75],[3.5,245,215,90,.85],[5,245,130,50,.9],[8,200,50,90,.95]]),min:0,max:8,unit:' m',label:'Significant wave height'};
 const isOcean=l=>l==='ocean'||l==='waves';
 const isExt=l=>l==='ext_t'||l==='ext_r';
-const NOTIME=l=>['cloud','aqi','sat','soil','dust','co2','co','ocean','waves'].includes(l);
+const isEnso=l=>l==='enso_r'||l==='enso_t';
+const EI=DATA.enso&&DATA.enso.india&&DATA.enso.india.rpct?DATA.enso.india:null;
+const NOTIME=l=>l==='sat'?!satSrc().daily:l==='rcloud'?!HR:['cloud','aqi','soil','dust','co2','co','ocean','waves'].includes(l);
 const ND=10;
-const TRANGE={rain:[1,ND],tmin:[1,ND],evap:[1,ND],aqf:[0,4],ext_t:[0,7],ext_r:[0,7]};
+const SATDAYS=10;
+const TRANGE={rcloud:[0,47],rain:[1,ND],tmin:[1,ND],evap:[1,ND],aqf:[0,4],ext_t:[0,7],ext_r:[0,7],sat:[0,SATDAYS-1],enso_r:[0,EI?EI.months.length-1:0],enso_t:[0,EI?EI.months.length-1:0]};
 
 /* ---------- state ---------- */
 const S={layer:'temp',model:'ifs',t:0,lat:22,lon:81,R:0,zoom:1,sel:null,dragging:false,cyc:true,fly:null,zt:null,inert:null,moving:false};
@@ -489,6 +501,9 @@ function raw(model,layer,t){
   const M=DATA[model];
   if(layer==='ext_t')return DATA.seas.t.map(a=>a[t]);
   if(layer==='ext_r')return DATA.seas.r.map(a=>a[t]);
+  if(layer==='rcloud'){if(DATA.hr&&DATA.hr.cl&&DATA.hr.cl.length===NX*NY)return DATA.hr.cl.map(a=>a[Math.min(a.length-1,t)]);return DATA.ifs.cur.cl}
+  if(layer==='enso_r')return EI?EI.rpct[t]:GI0;
+  if(layer==='enso_t')return EI?EI.tano[t]:GI0;
   if(layer==='soil')return DATA.soil.map(a=>a[1]);
   if(layer==='dust')return AQX.map(a=>a.dust);
   if(layer==='co2')return AQX.map(a=>a.co2);
@@ -507,10 +522,11 @@ const ALTM=()=>['aifs','gfs','icon'].includes(S.model)?S.model:'ifs';
 const MAXD=()=>S.model==='icon'?7:ND;
 function field(){
   const L=S.layer,t=NOTIME(L)?0:S.t;
-  if(isExt(L))return raw('ifs',L,t);
+  if(isExt(L)||isEnso(L))return raw('ifs',L,t);
   if(S.model==='diff'&&['temp','rain','wind','cloud','tmin'].includes(L)){const a=raw('aifs',L,t),b=raw('ifs',L,t);return a.map((v,i)=>v-b[i])}
   return raw(ALTM(),L,t);
 }
+const GI0=new Array(NX*NY).fill(null);
 function bil(F,lat,lon){
   const fy=(lat-LAT0)/STEP,fx=(lon-LON0)/STEP;
   if(fy<-.6||fx<-.6||fy>NY-1+.6||fx>NX-1+.6)return null;
@@ -544,6 +560,46 @@ function fadeG(G,lat,lon){
 const inGrid=(G,lat,lon,m)=>lat>=G.lat0-m&&lat<=G.lat0+(G.ny-1)*G.step+m&&lon>=G.lon0-m&&lon<=G.lon0+(G.nx-1)*G.step+m;
 function oceanField(){return S.layer==='waves'?GO.wh:GO.ws}
 
+/* ---------- world grid (world.json: 6 degree grid, ECMWF IFS, every 12 hours) for the rest of the globe ----------
+   India keeps its sharper 2.5 degree grid and the four models; the two are blended at India's grid edge. */
+let WD=null,WFC=null,WCL=null;
+const WLAYERS=['temp','tmin','rain','wind','cloud','humid','ocean','rcloud'];
+fetch('world.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+  if(!j||!j.cur||!j.cur.t||j.cur.t.length!==j.nx*j.ny)return;
+  WD=j;
+  // daily values start on the UTC day of the refresh: skip days that are already over
+  const d0=Date.parse((j.days||[])[0]+'T00:00:00Z');WD.off=isNaN(d0)?0:Math.max(0,Math.round((Date.now()-d0)/864e5-.5));
+  WD.u=j.cur.ws.map((s,i)=>s==null||j.cur.wd[i]==null?null:-s*Math.sin(j.cur.wd[i]*DEG));
+  WD.v=j.cur.ws.map((s,i)=>s==null||j.cur.wd[i]==null?null:-s*Math.cos(j.cur.wd[i]*DEG));
+  WFC=null;WCL=null;WU=null;P.forEach(spawn);legend();redraw(true);
+}).catch(()=>{});
+// bilinear sample on the world grid; longitude wraps round the globe
+function bilW(F,lat,lon){
+  const G=WD,fy=(lat-G.lat0)/G.step;if(fy<-.6||fy>G.ny-1+.6)return null;
+  const y=Math.min(G.ny-1.0001,Math.max(0,fy)),y0=y|0,ty=y-y0;
+  let fx=(lon-G.lon0)/G.step;fx=((fx%G.nx)+G.nx)%G.nx;const x0=Math.min(G.nx-1,fx|0),tx=fx-x0,x1=(x0+1)%G.nx;
+  let sw=0,sv=0;const add=(yy,xx,w)=>{const v=F[yy*G.nx+xx];if(v!=null&&w>0){sw+=w;sv+=v*w}};
+  add(y0,x0,(1-tx)*(1-ty));add(y0,x1,tx*(1-ty));add(y0+1,x0,(1-tx)*ty);add(y0+1,x1,tx*ty);
+  return sw<.35?null:sv/sw;
+}
+function fadeW(lat){const a=WD.lat0-3,b=WD.lat0+(WD.ny-1)*WD.step+3;return Math.max(0,Math.min(1,(lat-a)/4,(b-lat)/4))}
+// the world field for the current layer and time (null where the world grid does not cover the layer)
+function worldField(){
+  if(!WD||!WLAYERS.includes(S.layer)||S.model==='diff'&&S.layer!=='ocean'&&S.layer!=='rcloud')return null;
+  const L=S.layer,t=NOTIME(L)?0:S.t,key=L+':'+t;if(WFC&&WFC.k===key)return WFC.f;
+  const M=WD,day=(a,i)=>{const k=i+M.off;return a.map(r=>k<r.length?r[k]:null)};
+  let f=null;
+  if(L==='temp')f=t===0?M.cur.t:day(M.d.tx,t-1);
+  else if(L==='tmin')f=day(M.d.tn,Math.max(0,t-1));
+  else if(L==='rain')f=day(M.d.pr,Math.max(0,t-1));
+  else if(L==='wind')f=t===0?M.cur.ws:day(M.d.wx,t-1);
+  else if(L==='cloud'||L==='rcloud')f=M.cur.cl;
+  else if(L==='humid')f=t===0?M.cur.rh:null;
+  else if(L==='ocean')f=M.cur.ws;
+  WFC={k:key,f};return f;
+}
+const worldAt=(lat,lon)=>{const F=worldField();return F?bilW(F,lat,lon):null};
+
 /* ---------- projection ---------- */
 function proj(lat,lon){
   const p=lat*DEG,l=(lon-S.lon)*DEG,p0=S.lat*DEG;
@@ -562,19 +618,19 @@ function unproj(px,py){
 
 /* ---------- heat overlay ---------- */
 const off=document.createElement('canvas'),octx=off.getContext('2d');
-let overlayDirty=true,SATD=null;
-function loadSat(i){S.sat=i;SATD=null;const im=new Image();im.onload=()=>{if(S.sat!==i)return;const c=document.createElement('canvas');c.width=c.height=1024;const g=c.getContext('2d');g.drawImage(im,0,0,1024,1024);SATD=g.getImageData(0,0,1024,1024).data;if(S.layer==='sat')redraw(true)};im.src=SATLIST[i].uri}
-loadSat(0);
+let overlayDirty=true;
 function renderOverlay(scale){
   const w=Math.max(1,Math.ceil(W*scale)),h=Math.max(1,Math.ceil(H*scale));
   if(off.width!==w||off.height!==h){off.width=w;off.height=h}
   const img=octx.createImageData(w,h),d=img.data;
   overlayDirty=false;
   const oc=isOcean(S.layer);
-  if(oc&&!GO){octx.putImageData(img,0,0);return}
-  const sat=S.layer==='sat',G=oc?GO:GI,F=sat?null:(oc?oceanField():field()),SM=S.layer==='soil'?F.map(v=>v>0?1:0):null;
+  const FW=S.layer==='sat'?null:worldField();
+  if((oc&&!GO&&!FW)||S.layer==='sat'){octx.putImageData(img,0,0);return}
+  const sat=S.layer==='sat',G=oc?GO:GI,F=sat||(oc&&!GO)?null:(oc?oceanField():field()),SM=S.layer==='soil'?F.map(v=>v>0?1:0):null;
   const rp=sat?null:RAMPS[S.model==='diff'&&['temp','rain','wind','cloud','tmin'].includes(S.layer)?'diff':S.layer].r;
   const VXP=(!sat&&vxOn()&&(S.layer==='ocean'||S.layer==='wind'))?[VX[0].lat,VX[0].lon]:null;if(VXP&&!WU)windField();
+  const EN=isEnso(S.layer);
   const p0=S.lat*DEG,sp0=Math.sin(p0),cp0=Math.cos(p0);
   const latA=G.lat0-1.5,latB=G.lat0+(G.ny-1)*G.step+1.5;
   const i0=Math.max(0,Math.floor((cx-S.R)*scale)),i1=Math.min(w,Math.ceil((cx+S.R)*scale)),j0=Math.max(0,Math.floor((cy-S.R)*scale)),j1=Math.min(h,Math.ceil((cy+S.R)*scale));
@@ -590,18 +646,13 @@ function renderOverlay(scale){
     }
     if(lon>180)lon-=360;else if(lon<-180)lon+=360;
     const k=(j*w+i)*4;
-    if(sat){
-      if(!SATD||lat<-4||lat>44||lon<56||lon>104)continue;
-      const sx=Math.min(1023,Math.max(0,((lon-56)/48*1024)|0)),sy=Math.min(1023,Math.max(0,((44-lat)/48*1024)|0)),q=(sy*1024+sx)*4;
-      const fe=Math.max(0,Math.min(1,Math.min(lat+4,44-lat,lon-56,104-lon)/3));
-      d[k]=SATD[q];d[k+1]=SATD[q+1];d[k+2]=SATD[q+2];d[k+3]=Math.round(255*fe);continue;
-    }
-    if(lat<latA||lat>latB)continue;
-    let v=oc?bilG(G,F,lat,lon):bil(F,lat,lon);
-    if(VXP&&Math.abs(lat-VXP[0])<10&&Math.abs(lon-VXP[1])<10){const w=windAt(lat,lon);if(w)v=Math.sqrt(w[0]*w[0]+w[1]*w[1])}
+    if(!FW&&(lat<latA||lat>latB))continue;
+    let v=!F||lat<latA||lat>latB?null:oc||EN?bilG(G,F,lat,lon):bil(F,lat,lon),e=v==null?0:oc?fadeG(G,lat,lon):edgeFade(lat,lon);
+    if(FW&&e<1){const vw=bilW(FW,lat,lon);if(vw!=null){v=v==null||v!==v?vw:v*e+vw*(1-e);e=fadeW(lat)}}
+    if(VXP&&Math.abs(lat-VXP[0])<10&&Math.abs(lon-VXP[1])<10){const w=windAt(lat,lon);if(w){v=Math.sqrt(w[0]*w[0]+w[1]*w[1]);e=Math.max(e,.9)}}
     if(v===null||v!==v)continue;
     if(SM){const m=bil(SM,lat,lon);if(m===null||m<.5)continue;v=v/m}
-    const col=rp(v),e=oc?fadeG(G,lat,lon):edgeFade(lat,lon);
+    const col=rp(v);
     d[k]=col[0];d[k+1]=col[1];d[k+2]=col[2];d[k+3]=Math.round(255*col[3]*e);
   }}
   octx.putImageData(img,0,0);
@@ -618,8 +669,8 @@ const t2lon=(x,z)=>x/2**z*360-180,t2lat=(y,z)=>{const n=Math.PI-2*Math.PI*y/2**z
 function tileZoom(){const mpp=6371000/S.R;return Math.log2(156543.03*Math.cos(S.lat*DEG)/mpp)}
 function drawTiles(){
   const tzf=tileZoom();tileAlpha=Math.max(0,Math.min(1,(tzf-6.5)/1.5));
-  $('#osmattr').hidden=tileAlpha<=0;
-  if(tileAlpha<=0)return;
+  $('#osmattr').hidden=tileAlpha<=0||S.layer==='sat';
+  if(tileAlpha<=0||S.layer==='sat')return;
   const tz=Math.max(0,Math.min(19,Math.round(tzf+.2))),n=2**tz;
   // screen bounds in degrees (the whole screen is on the globe at these zooms)
   let la0=90,la1=-90,lo0=180,lo1=-180;
@@ -639,6 +690,150 @@ function drawTiles(){
     try{ctx.drawImage(t.im,sx,sy,sw,sw,-.4,-.4,256.8,256.8)}catch(e){}
   }
   ctx.restore();ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+
+/* ---------- moving rain clouds (Windy-style): model cloud cover and rain, drawn as shaded 3D cloud texture that drifts with the wind ---------- */
+const HR=DATA.hr&&DATA.hr.cl&&DATA.hr.cl.length===NX*NY?DATA.hr:null;
+const HRN=HR?HR.cl[0].length:0;
+const NZ=(()=>{const a=new Float32Array(256*256);let x=12345;for(let i=0;i<a.length;i++){x=(x*1103515245+12345)&0x7fffffff;a[i]=x/0x7fffffff}return a})();
+function vnoise(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+  const a=NZ[(yi&255)*256+(xi&255)],b=NZ[(yi&255)*256+((xi+1)&255)],c=NZ[((yi+1)&255)*256+(xi&255)],d=NZ[((yi+1)&255)*256+((xi+1)&255)];
+  return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function fbm(x,y){return .5*vnoise(x,y)+.27*vnoise(x*2.03+17,y*2.03+9)+.15*vnoise(x*4.1+3,y*4.1+31)+.08*vnoise(x*8.3+51,y*8.3+7)}
+// cloud cover (0..1) and rain (mm/h) fields for the chosen hour; between hours they blend while playing
+function cloudFields(){
+  if(HR){const h=Math.min(HRN-1,S.t);
+    return[HR.cl.map(a=>a[h]==null?null:a[h]/100),HR.pr.map(a=>a[h]==null?null:a[h])]}
+  const M=DATA.ifs.cur;return[M.cl.map(v=>v==null?null:v/100),M.pr.map(v=>v||0)]}
+let CLF=null,CLW=null;const shOff=document.createElement('canvas'),shctx=shOff.getContext('2d');let clLast=0;
+function renderClouds(scale){
+  if(!CLF)CLF=cloudFields();
+  if(WD&&!WCL)WCL=[WD.cur.cl.map(v=>v==null?null:v/100),WD.cur.pr.map(v=>v||0)];
+  if(!CLW){const M=DATA.ifs.cur;CLW=[M.ws.map((s,i)=>-s*Math.sin(M.wd[i]*DEG)),M.ws.map((s,i)=>-s*Math.cos(M.wd[i]*DEG))]}
+  const w=Math.max(1,Math.ceil(W*scale)),h=Math.max(1,Math.ceil(H*scale));
+  if(off.width!==w||off.height!==h){off.width=w;off.height=h}
+  if(shOff.width!==w||shOff.height!==h){shOff.width=w;shOff.height=h}
+  const img=octx.createImageData(w,h),d=img.data,sh=shctx.createImageData(w,h),sd=sh.data;
+  const [CC,PR]=CLF,[U,V]=CLW;
+  const T=performance.now()/1000,P=6,ph1=(T/P)%1,ph2=(ph1+.5)%1,w1=1-Math.abs(1-2*ph1),w2=1-w1;
+  const zoomK=Math.max(1.4,Math.min(60,S.R/200));   // more cloud detail as you zoom in
+  const p0=S.lat*DEG,sp0=Math.sin(p0),cp0=Math.cos(p0);
+  const sx=Math.round(5*scale*Math.min(3,Math.max(1,S.zoom/2))),sy=Math.round(7*scale*Math.min(3,Math.max(1,S.zoom/2)));
+  const i0=Math.max(0,Math.floor((cx-S.R)*scale)),i1=Math.min(w,Math.ceil((cx+S.R)*scale)),j0=Math.max(0,Math.floor((cy-S.R)*scale)),j1=Math.min(h,Math.ceil((cy+S.R)*scale));
+  for(let j=j0;j<j1;j++){const y=-((j+.5)/scale-cy)/S.R;
+  for(let i=i0;i<i1;i++){
+    const x=((i+.5)/scale-cx)/S.R,rho=Math.sqrt(x*x+y*y);if(rho>=1)continue;
+    let lat,lon;if(rho<1e-9){lat=S.lat;lon=S.lon}else{const c=Math.asin(rho),sc=Math.sin(c),cc=Math.cos(c);lat=Math.asin(cc*sp0+y*sc*cp0/rho)/DEG;lon=S.lon+Math.atan2(x*sc,rho*cp0*cc-y*sp0*sc)/DEG}
+    if(lon>180)lon-=360;else if(lon<-180)lon+=360;
+    const inI=!(lat<LAT0-1.5||lat>LAT0+(NY-1)*STEP+1.5||lon<LON0-1.5||lon>LON0+(NX-1)*STEP+1.5);
+    if(!inI&&!WCL)continue;
+    let ei=inI?edgeFade(lat,lon):0,c=null,r=0,u=0,v=0,e=ei;
+    if(ei>0){c=bilG(GI,CC,lat,lon);r=Math.max(0,bilG(GI,PR,lat,lon)||0);u=bilG(GI,U,lat,lon)||0;v=bilG(GI,V,lat,lon)||0}
+    if(WCL&&ei<1){const cw=bilW(WCL[0],lat,lon);if(cw!=null){const wi=c==null?0:ei,ww=1-wi;
+      c=(c||0)*wi+cw*ww;r=r*wi+Math.max(0,bilW(WCL[1],lat,lon)||0)*ww;u=u*wi+(bilW(WD.u,lat,lon)||0)*ww;v=v*wi+(bilW(WD.v,lat,lon)||0)*ww;e=fadeW(lat)}}
+    if(c==null||c<.03)continue;
+    // flow-map drift: two copies of the texture slide with the wind and cross-fade, so it never stretches
+    const k=zoomK*.42,du=u*.018,dv=v*.018,X=lon*k,Y=-lat*k;
+    const a1=fbm(X-du*ph1*P*k,Y+dv*ph1*P*k),a2=fbm(X-du*ph2*P*k+37,Y+dv*ph2*P*k+11),n=a1*w1+a2*w2;
+    const b1=fbm(X-du*ph1*P*k+.35,Y+dv*ph1*P*k-.35),b2=fbm(X-du*ph2*P*k+37.35,Y+dv*ph2*P*k+10.65),n2=b1*w1+b2*w2;
+    const thr=1.02-c*.78,den=Math.max(0,Math.min(1,(n-thr+.1)/.28))*Math.min(1,c*1.5);
+    const rf=Math.min(1,r/4);
+    const shade=Math.max(.5,Math.min(1.12,.86+(n-n2)*3.2));
+    const g=255*shade*(1-.42*rf);
+    const k4=(j*w+i)*4;
+    // rain under the cloud: teal-blue, heavier rain is deeper blue
+    let R=0,G=0,B=0,A=0;
+    if(r>=.1){const ra=Math.min(.75,.25+.5*rf)*(.55+.45*n);R=40+30*(1-rf);G=150-60*rf;B=220;A=ra}
+    const ca=Math.min(.93,den*(.75+.25*c));
+    const oa=ca+A*(1-ca);if(oa<=0)continue;
+    d[k4]=(g*ca+R*A*(1-ca))/oa;d[k4+1]=(g*ca+G*A*(1-ca))/oa;d[k4+2]=(Math.min(255,g*1.03+12*rf)*ca+B*A*(1-ca))/oa;d[k4+3]=255*oa*e;
+    const ii=i+sx,jj=j+sy;if(ii<w&&jj<h){const s4=(jj*w+ii)*4;sd[s4+3]=Math.max(sd[s4+3],90*den*e)}
+  }}
+  octx.putImageData(img,0,0);shctx.putImageData(sh,0,0);
+}
+function drawClouds(busy){
+  const now=performance.now();
+  if(overlayDirty||now-clLast>(busy?90:60)){renderClouds(busy?.25:.4);clLast=now;overlayDirty=false}
+  ctx.imageSmoothingEnabled=true;ctx.drawImage(shOff,0,0,W,H);ctx.drawImage(off,0,0,W,H);
+}
+
+/* ---------- satellite view: live map tiles, free and without keys ----------
+   NASA GIBS (daily satellite images, flood, rain, vegetation, heat, night lights) and Esri World Imagery (sharp photo map).
+   Tiles are drawn onto the globe in small pieces so they follow its curve at every zoom. */
+const GIBSB='https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/';
+const ESRI={kind:'esri',maxz:17};
+const GB=(id,ext,lv,time)=>({kind:'gibs',id,ext,lv,time});
+const SATSRC=[
+ {k:'tc',name:'True colour, daily (NOAA-20 VIIRS)',daily:true,src:[GB('VIIRS_NOAA20_CorrectedReflectance_TrueColor','jpg',9)],credit:'NASA EOSDIS GIBS',note:'A new picture of all India every afternoon (pass near 1:30 pm). Black stripes are gaps between satellite passes. Move the day slider to compare days before and after a storm or flood. Zoomed in past city level the picture gets blurry; use the sharp photo map for streets.'},
+ {k:'tc21',name:'True colour, daily (NOAA-21 VIIRS)',daily:true,src:[GB('VIIRS_NOAA21_CorrectedReflectance_TrueColor','jpg',9)],credit:'NASA EOSDIS GIBS',note:'A second daily pass, about 50 minutes apart from NOAA-20, so clouds and gaps fall in different places.'},
+ {k:'terra',name:'True colour, daily (Terra MODIS, morning)',daily:true,src:[GB('MODIS_Terra_CorrectedReflectance_TrueColor','jpg',9)],credit:'NASA EOSDIS GIBS',note:'Morning pass (near 10:30 am).'},
+ {k:'hd',name:'Sharp photo map (Esri World Imagery)',daily:false,src:[ESRI],credit:'Esri, Maxar, Earthstar Geographics',note:'Sharp enough to see streets and buildings. It is a mosaic of older pictures (months to years old), not today\'s view, so use the daily images to see new damage.'},
+ {k:'flood',name:'Flood and water, false colour (Terra 7-2-1)',daily:true,src:[GB('MODIS_Terra_CorrectedReflectance_Bands721','jpg',9)],credit:'NASA EOSDIS GIBS',note:'Water and flooded land look dark blue to black, plants look bright green, bare and burnt ground looks brown or red-brown, clouds look white or cyan. Compare with a day before the rain.'},
+ {k:'floodv',name:'Flood and water, false colour (NOAA-20 VIIRS)',daily:true,src:[GB('VIIRS_NOAA20_CorrectedReflectance_BandsM11-I2-I1','jpg',9)],credit:'NASA EOSDIS GIBS',note:'Same idea with the VIIRS sensor: water dark blue to black, plants green, bare ground brown.'},
+ {k:'floodmap',name:'Flood water map (NASA, last 3 days)',daily:true,src:[ESRI,GB('MODIS_Combined_Flood_3-Day','png',9)],dim:.55,credit:'NASA LANCE MODIS flood product, Esri',note:'Coloured areas are surface water that MODIS saw over three days, drawn on the photo map. NASA marks water beyond the normal level in a different colour from normal rivers and lakes. Cloud and terrain shadow can cause false flood pixels.'},
+ {k:'rainsat',name:'Rain from satellites (NASA IMERG, latest)',daily:false,src:[GB('VIIRS_NOAA20_CorrectedReflectance_TrueColor','jpg',9,'yday'),GB('IMERG_Precipitation_Rate','png',6,'default')],dim:.6,credit:'NASA GPM IMERG',note:'Rain rate in the latest half hour that NASA has processed (usually 4 to 6 hours behind), on yesterday\'s picture.'},
+ {k:'veg',name:'Plant health and drought (NDVI, 8 days)',daily:false,src:[GB('MODIS_Terra_NDVI_8Day','png',9,'default')],credit:'NASA EOSDIS GIBS',note:'Green: healthy plants. Brown and yellow: dry or bare land. Compare with the same weeks last year to judge drought. Updated every 8 days.'},
+ {k:'heat',name:'Ground heat, daytime (Terra MODIS)',daily:true,src:[GB('MODIS_Terra_Land_Surface_Temp_Day','png',7)],credit:'NASA EOSDIS GIBS',note:'Temperature of the ground surface, not the air. Ground gets much hotter than the air on sunny days. Clouds leave gaps.'},
+ {k:'night',name:'Night lights, daily (power cuts)',daily:true,src:[GB('VIIRS_SNPP_DayNightBand_At_Sensor_Radiance','png',8)],credit:'NASA EOSDIS GIBS',note:'Lights seen around 1:30 am. Towns that go dark after a cyclone or flood can mean power cuts. Moonlight and clouds also change brightness, so compare a few nights.'},
+ {k:'night0',name:'Night lights, normal (Black Marble 2016)',daily:false,src:[GB('VIIRS_Black_Marble','png',8,'2016-01-01')],credit:'NASA Black Marble',note:'A cloud-free picture of normal night lights, to compare with the daily night lights.'}
+];
+function satSrc(){return SATSRC[S.satI||0]}
+const SATT=new Map();
+function satDate(back){const d=new Date(Date.now()+5.5*3600e3);d.setUTCDate(d.getUTCDate()-back);return d.toISOString().slice(0,10)}
+// newest day that has a picture: in India the afternoon pass is processed by about 5 pm IST
+function satBack(){return (SATDAYS-1-S.t)+(new Date(Date.now()+5.5*3600e3).getUTCHours()<17?1:0)}
+function gibsCfg(s){const c=(DATA.gibs||{})[s.id];if(c)return{tms:c.tms,ext:c.ext,maxz:c.maxz};
+  const lv=s.lvTry?s.lvTry[s.lvi||0]:s.lv;return{tms:'GoogleMapsCompatible_Level'+lv,ext:s.ext,maxz:lv}}
+function srcMaxZ(s){return s.kind==='esri'?s.maxz:gibsCfg(s).maxz}
+function srcURL(s,z,x,y){
+  if(s.kind==='esri')return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;
+  const c=gibsCfg(s),t=s.time==='yday'?satDate(1):s.time||satDate(satBack());
+  return `${GIBSB}${s.id}/default/${t}/${c.tms}/${z}/${y}/${x}.${c.ext}`}
+// a layer whose tile set guess is wrong gets errors on every tile: then try the other GIBS zoom levels
+function srcFail(s){if(s.kind!=='gibs'||(DATA.gibs||{})[s.id]||s.ok)return;s.err=(s.err||0)+1;if(s.err<4)return;
+  if(!s.lvTry){s.lvTry=[s.lv,...[9,8,7,6,5,10,11,12,13].filter(v=>v!==s.lv)];s.lvi=0}
+  s.err=0;s.lvi++;if(s.lvi>=s.lvTry.length){s.dead=true;s.lvi=0;if(S.layer==='sat')toast('This satellite picture is not available right now. Try another picture in the list.');return}
+  redraw(false)}
+function satTile(s,z,x,y,load){const u=srcURL(s,z,x,y);let t=SATT.get(u);
+  if(!t&&load&&!s.dead){const im=new Image();t={im,ok:false,used:0};
+    im.onload=()=>{t.ok=true;s.ok=true;redraw(false)};im.onerror=()=>{t.bad=true;srcFail(s)};im.src=u;SATT.set(u,t);
+    if(SATT.size>700){const old=[...SATT.entries()].sort((a,b)=>a[1].used-b[1].used).slice(0,200);old.forEach(([k])=>SATT.delete(k))}}
+  if(t)t.used=performance.now();return t}
+function drawSrc(s,alpha,busy){
+  const tzf=tileZoom()+(dpr>1?.6:.2);let tz=Math.max(1,Math.min(srcMaxZ(s),Math.round(tzf)));
+  let la0=90,la1=-90,lo0=180,lo1=-180,edge=false;
+  for(const fx of [0,.25,.5,.75,1])for(const fy of [0,.25,.5,.75,1]){const g=unproj(W*fx,H*fy);if(!g){edge=true;continue}la0=Math.min(la0,g[0]);la1=Math.max(la1,g[0]);lo0=Math.min(lo0,g[1]);lo1=Math.max(lo1,g[1])}
+  if(edge||lo1-lo0>180){tz=Math.min(tz,4);la0=-85;la1=85;lo0=-180;lo1=179.999}
+  const lat2y=(lat,n)=>{lat=Math.max(-85,Math.min(85,lat));const r=lat*DEG;return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n)};
+  let n,x0,x1,y0,y1;
+  for(;;){n=2**tz;x0=Math.floor((lo0+180)/360*n);x1=Math.min(n-1,Math.floor((lo1+180)/360*n));y0=Math.max(0,lat2y(la1,n));y1=Math.min(n-1,lat2y(la0,n));
+    if((x1-x0+1)*(y1-y0+1)<=(edge?300:160)||tz<=1)break;tz--}
+  const N=busy?Math.max(1,(tz<=3?8:tz<=5?4:tz<=7?2:1)/2):(tz<=3?8:tz<=5?4:tz<=7?2:1);
+  ctx.save();ctx.globalAlpha=alpha;ctx.imageSmoothingEnabled=true;
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+    // skip tiles that are fully on the far side of the globe
+    const la=t2lat(y,tz),lb=t2lat(y+1,tz),oa=t2lon(x,tz),ob=t2lon(x+1,tz);
+    if(edge&&[proj(la,oa),proj(la,ob),proj(lb,oa),proj(lb,ob),proj((la+lb)/2,(oa+ob)/2)].every(q=>q[2]<=0))continue;
+    let t=satTile(s,tz,x,y,true),sx=0,sy=0,sw=256;
+    if(!t||!t.ok){let d=1;t=null;for(;d<=6&&tz-d>=0;d++){const p=satTile(s,tz-d,x>>d,y>>d,false);if(p&&p.ok){t=p;break}}
+      if(!t)continue;const m=2**d;sw=256/m;sx=(x%m)*sw;sy=(y%m)*sw}
+    const cs=sw/N;
+    for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+      const ya=y+j/N,yb=y+(j+1)/N,xa=x+i/N,xb=x+(i+1)/N;
+      const a=proj(t2lat(ya,tz),t2lon(xa,tz)),b=proj(t2lat(ya,tz),t2lon(xb,tz)),c=proj(t2lat(yb,tz),t2lon(xa,tz)),e=proj(t2lat(yb,tz),t2lon(xb,tz));
+      if(a[2]<=.01||b[2]<=.01||c[2]<=.01||e[2]<=.01)continue;
+      const px=Math.max(1,Math.hypot(b[0]-a[0],b[1]-a[1])),o=.6/px;
+      ctx.setTransform(dpr*(b[0]-a[0]),dpr*(b[1]-a[1]),dpr*(c[0]-a[0]),dpr*(c[1]-a[1]),dpr*a[0],dpr*a[1]);
+      try{ctx.drawImage(t.im,sx+i*cs,sy+j*cs,cs,cs,-o,-o,1+2*o,1+2*o)}catch(err){}
+    }
+  }
+  ctx.restore();ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function drawSat(busy){
+  const sc=satSrc();
+  sc.src.forEach((s,i)=>{drawSrc(s,1,busy);
+    if(i===0&&sc.dim){ctx.save();ctx.fillStyle=`rgba(5,15,30,${sc.dim})`;ctx.beginPath();ctx.arc(cx,cy,S.R,0,7);ctx.fill();ctx.restore()}});
+  $('#satattr').hidden=false;$('#satattr').innerHTML='<span>Imagery</span>: '+sc.credit;
 }
 
 /* ---------- geography ---------- */
@@ -755,7 +950,7 @@ function spawn(p){
   if(VX.length&&vxOn()&&Math.random()<.45){const x=VX[(Math.random()*VX.length)|0],a=Math.random()*7,r=Math.sqrt(Math.random())*6;
     p.lat=x.lat+r*Math.sin(a);p.lon=x.lon+r*Math.cos(a)/Math.cos(x.lat*DEG);return}
   for(let n=0;n<6;n++){const g=unproj(Math.random()*W,Math.random()*H);
-    if(g&&inGrid(WG,g[0],g[1],0)){p.lat=g[0];p.lon=g[1];return}}
+    if(g&&(WD||inGrid(WG,g[0],g[1],0))){p.lat=g[0];p.lon=g[1];return}}
   p.lat=WG.lat0+Math.random()*(WG.ny-1)*WG.step;p.lon=WG.lon0+Math.random()*(WG.nx-1)*WG.step;
 }
 for(let i=0;i<NP;i++){const p={};spawn(p);P.push(p)}
@@ -768,6 +963,7 @@ function windField(){
 }
 function windAt(lat,lon){
   let u=bilG(WG,WU,lat,lon),v=bilG(WG,WV,lat,lon);
+  if((u===null||v===null)&&WD){u=bilW(WD.u,lat,lon);v=bilW(WD.v,lat,lon)}
   if(vxOn()){const near=VX.some(x=>Math.abs(lat-x.lat)<9&&Math.abs(lon-x.lon)<9);if(near||u!==null){const r=stormWind(lat,lon,u,v);if(near||u!==null){u=r[0];v=r[1]}}}
   return u===null||v===null?null:[u,v];
 }
@@ -811,9 +1007,11 @@ function draw(){
   graticule();
   VX=vortices();
   const busy=S.dragging||S.moving||!!S.rep;if(S.rep&&vxOn())overlayDirty=true;
-  if(overlayDirty)renderOverlay(S.layer==='sat'?(busy?.45:.9):(busy?.33:.6));
-  
-  ctx.imageSmoothingEnabled=true;ctx.drawImage(off,0,0,W,H);
+  $('#satattr').hidden=true;
+  if(S.layer==='sat')drawSat(busy);
+  else if(S.layer==='rcloud')drawClouds(busy);
+  else{if(overlayDirty)renderOverlay(busy?.33:.6);
+  ctx.imageSmoothingEnabled=true;ctx.drawImage(off,0,0,W,H)}
   drawTiles();
   // neighbours' outlines are clipped out of India's official area so no foreign line crosses it
   ctx.save();
@@ -841,9 +1039,11 @@ function draw(){
 }
 let SHOWN=[];
 function labelValue(lat,lon,FV,un,nd){
-  if(!FV)return '';let v;
-  if(isOcean(S.layer)){v=bilG(GO,FV,lat,lon);if(v==null)return ''}
-  else{const m=S.layer==='soil'?bil(FV.map(v=>v>0?1:0),lat,lon):1;v=bil(FV,lat,lon);if(v==null||(m!=null&&m<=.5))return '';if(S.layer==='soil')v=v/m}
+  if(!FV&&!(S.layer==='ocean'&&WD))return '';let v;
+  if(isOcean(S.layer)){v=FV?bilG(GO,FV,lat,lon):null;if(v==null)v=S.layer==='ocean'?worldAt(lat,lon):null;if(v==null)return ''}
+  else if(isEnso(S.layer)){v=bilG(GI,FV,lat,lon);if(v==null)return '';return '  '+(S.layer==='enso_t'?(v>0?'+':'')+v.toFixed(1)+'°C':Math.round(v)+'%')}
+  else{const m=S.layer==='soil'?bil(FV.map(v=>v>0?1:0),lat,lon):1;v=bil(FV,lat,lon);if(v!=null&&edgeFade(lat,lon)<.5){const w=worldAt(lat,lon);if(w!=null)v=w}
+    if(v==null)v=worldAt(lat,lon);if(v==null||(m!=null&&m<=.5))return '';if(S.layer==='soil')v=v/m}
   return '  '+(un.trim()==='%'||un.trim()==='°C'?v.toFixed(0)+un.trim():v.toFixed(nd?2:(Math.abs(v)<10?1:0))+(un.length<7?un:''));
 }
 function drawPlaces(){
@@ -875,7 +1075,7 @@ function probeText(lat,lon){
   const nm=(LAYERS.find(x=>x[0]===L)||[0,''])[1];
   if(L==='wind'||L==='ocean'){if(!WU)windField();const w=windAt(lat,lon);if(!w)return null;const sp=Math.hypot(w[0],w[1]),dir=(Math.atan2(-w[0],-w[1])/DEG+360)%360;
     return [nm,Math.round(sp)+' km/h '+DIRS[Math.round(dir/22.5)%16]]}
-  const FV=isOcean(L)?(GO?oceanField():null):field();if(!FV)return null;
+  const FV=isOcean(L)?(GO?oceanField():null):field();if(!FV&&!(L==='ocean'&&WD))return null;
   const dk=S.model==='diff'&&['temp','rain','wind','cloud','tmin'].includes(L)?'diff':L,un=(RAMPS[dk]||{}).unit||'';
   const v=labelValue(lat,lon,FV,un,(dk==='soil'||dk==='diff')?2:0).trim();return v?[nm,v]:null;
 }
@@ -893,7 +1093,7 @@ function drawCross(){
 }
 function frame(){
   camStep();
-  if(S.layer==='wind'||S.layer==='ocean'||S.anim||S.rep||(S.cyc&&DATA.cyc.some(c=>c.current))){draw()}
+  if(S.layer==='rcloud'||S.layer==='wind'||S.layer==='ocean'||S.anim||S.rep||(S.cyc&&DATA.cyc.some(c=>c.current))){draw()}
   else if(S.dirty){draw()}
   S.dirty=false;
   requestAnimationFrame(frame);
@@ -995,18 +1195,22 @@ for(const it of LAYERS){if(it.length===1){const h=document.createElement('div');
 const cb=document.createElement('button');cb.textContent='Cyclone tracks';cb.dataset.cyc='1';cb.id='cycbtn';cb.setAttribute('aria-pressed',true);cb.style.marginTop='8px';rail.appendChild(cb);
 rail.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='cycbtn'){S.cyc=!S.cyc;b.setAttribute('aria-pressed',S.cyc);redraw(false);return}
-  S.layer=b.dataset.k;if(isOcean(S.layer)&&S.zoom>3)flyTo(8,80,1.9);sync();});
+  const was=S.layer;S.layer=b.dataset.k;if(S.layer==='sat'&&was!=='sat')S.t=SATDAYS-1;if(isEnso(S.layer)&&!isEnso(was))S.t=0;
+  if(isOcean(S.layer)&&S.zoom>3)flyTo(8,80,1.9);sync();});
 $('#models').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.model=b.dataset.m;sync();});
 $('#t').addEventListener('input',e=>{S.t=+e.target.value;sync(true)});
 const cities=$('#cities');
 for(const c of CITIES.slice(0,8)){const b=document.createElement('button');b.className='chip qc';b.textContent=c[0];b.onclick=()=>go(c[1],c[2],c[0]);cities.appendChild(b)}
 
 const TIMES=(()=>{const base=new Date(DATA.t0.replace(' ','T'));return Array.from({length:ND},(_,i)=>{const d=new Date(base);d.setDate(d.getDate()+i);return d})})();
+const monthLabel=m=>{const d=new Date(m+'-15T00:00:00');return isNaN(d)?m:d.toLocaleDateString('en-IN',{month:'short',year:'numeric'})};
 const fmtDay=(d,i)=>i===0?'Today':d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
 function weekLabel(w){const a=new Date(TIMES[0]);a.setDate(a.getDate()+w*7);const b=new Date(a);b.setDate(b.getDate()+(w===8?3:6));const f=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});return 'Wk '+(w+1)+' · '+f(a)+' to '+f(b)}
 function timeLabel(){
   if(isExt(S.layer))return weekLabel(S.t);
-  if(S.layer==='sat')return SATLIST[S.sat].date;
+  if(S.layer==='sat'){if(!satSrc().daily)return 'Latest';const b=satBack();return b===0?'Today':b===1?'Yesterday':fmtDay(new Date(satDate(b)+'T12:00:00'),-1)}
+  if(isEnso(S.layer))return EI?monthLabel(EI.months[S.t]):'–';
+  if(S.layer==='rcloud'){if(!HR)return 'Now';const d=new Date(HR.time+':00');d.setHours(d.getHours()+S.t);return S.t===0?'Now':fmtDay(d,-1)+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
   if(NOTIME(S.layer))return 'Now';
   if(S.layer==='aqf')return fmtDay(TIMES[S.t],S.t)+' · daily mean';
   if(S.t===0)return S.layer==='rain'?'Today':'Now';
@@ -1017,27 +1221,32 @@ function sync(keepSlider){
   setTimeout(layoutUI,0);
   const nowOnly=NOTIME(S.layer);
   const tt=$('#t');tt.disabled=nowOnly;
-  const rg=(TRANGE[S.layer]||[0,ND]).slice();if(!isExt(S.layer)&&S.layer!=='aqf')rg[1]=Math.min(rg[1],MAXD());tt.min=rg[0];tt.max=rg[1];
+  const rg=(TRANGE[S.layer]||[0,ND]).slice();if(!isExt(S.layer)&&!isEnso(S.layer)&&S.layer!=='sat'&&S.layer!=='rcloud'&&S.layer!=='aqf')rg[1]=Math.min(rg[1],MAXD());if(S.layer==='rcloud')rg[1]=HR?HRN-1:0;tt.min=rg[0];tt.max=rg[1];
   if(S.t<rg[0])S.t=rg[0];if(S.t>rg[1])S.t=rg[1];tt.value=S.t;
-  document.querySelectorAll('#models button').forEach(b=>b.disabled=isExt(S.layer)||['sat','soil','dust','co2','co','aqf','aqi','evap','humid','tmin','ocean','waves'].includes(S.layer));
+  document.querySelectorAll('#models button').forEach(b=>b.disabled=isExt(S.layer)||isEnso(S.layer)||['rcloud','sat','soil','dust','co2','co','aqf','aqi','evap','humid','tmin','ocean','waves'].includes(S.layer));
   $('#tv').style.minWidth=isExt(S.layer)?'170px':'92px';
+  $('#tl').textContent=S.layer==='sat'?'Day':isEnso(S.layer)?'Month':'Time';
   $('#tv').textContent=timeLabel();
   document.querySelectorAll('#rail button[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.layer));
   document.querySelectorAll('#models button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.model));
-  WU=null;
+  WU=null;CLF=null;overlayDirty=true;
   $('#satrow').hidden=S.layer!=='sat';
+  $('#stage').classList.toggle('satm',S.layer==='sat');
   legend();redraw(true);
-  savePrefs({layer:S.layer,model:S.model});
+  savePrefs({layer:S.layer,model:S.model,satI:S.satI||0});
   if(S.sel)panel();
 }
 function legend(){
-  if(S.layer==='sat'){$('#lg').style.visibility='hidden';$('#lgt').innerHTML='<b>'+SATLIST[S.sat].label+'</b> · NASA GIBS daily image, not live';return}
+  if(S.layer==='sat'){const sc=satSrc();$('#lg').style.visibility='hidden';$('#lgt').innerHTML=`<b>${sc.name}</b> <span class="satnote">${sc.note}</span>`;return}
+  if(S.layer==='rcloud'){$('#lg').style.visibility='hidden';$('#lgt').innerHTML='<b>Rain clouds, moving</b> <span>White and grey: clouds (darker means heavier rain). Blue underneath: rain. The cloud shapes are drawn from the ECMWF cloud cover and rain forecast and drift with the wind; they are an illustration, not a photo. For real clouds pick the Satellite view.</span>'+(WD?' <span class="wnote">Outside India: clouds now, from the 6° world grid.</span>':'');return}
+  if(isEnso(S.layer)&&!EI){$('#lg').style.visibility='hidden';$('#lgt').innerHTML='<b>El Niño outlook map</b> <span>The monthly outlook arrives with the next data refresh. Open the El Niño page for the current status.</span>';return}
   $('#lg').style.visibility='visible';
   const key=S.model==='diff'&&['temp','rain','wind','cloud','tmin'].includes(S.layer)?'diff':S.layer,R=RAMPS[key];
   const lc=$('#lg'),g=lc.getContext('2d');
   g.fillStyle='#2a5a8a';g.fillRect(0,0,200,10);
   for(let x=0;x<200;x++){const v=R.min+(R.max-R.min)*x/199,c=R.r(v);g.fillStyle=`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${Math.max(.3,c[3])})`;g.fillRect(x,0,1,10)}
-  $('#lgt').innerHTML=`<b>${R.label}</b> ${R.min}${R.unit} to ${R.max}${R.unit}`+(key==='diff'?' (green: AI lower, blue: AI higher)':'');
+  $('#lgt').innerHTML=`<b>${R.label}</b> ${R.min}${R.unit} to ${R.max}${R.unit}`+(key==='diff'?' (green: AI lower, blue: AI higher)':'')+
+    (WD&&worldField()?' <span class="wnote">Outside India: ECMWF IFS, 6° world grid.</span>':WD&&!isOcean(S.layer)&&S.layer!=='sat'?' <span class="wnote">This layer covers India only.</span>':'');
 }
 
 /* ---------- side panel ---------- */
@@ -1068,11 +1277,11 @@ function selectPlace(c,fly){
   panel();redraw(false);
 }
 function intro(){
-  $('#side').innerHTML=`<h2>Tap anywhere on India</h2><div class="sub">Drag to turn the globe, scroll or pinch to zoom.</div>
+  $('#side').innerHTML=`<h2>Tap anywhere on the globe</h2><div class="sub">Drag to turn the globe, scroll or pinch to zoom.</div>
   <p class="note">Pick a place to compare today's physics forecast (ECMWF IFS, <span class="p">blue</span>) with ECMWF's AI model (AIFS, <span class="a">green</span>) over the next 10 days.</p>
   ${notes()}`;
 }
-function notes(){return `<p class="note">Place list from GeoNames (CC BY 4.0). Exact place forecasts and place search by Open-Meteo.com. Cyclone tracks from GDACS, checked every hour. Street map © OpenStreetMap contributors.</p><p class="note"><b>Data:</b> ECMWF IFS 0.25° and AIFS, NOAA GFS and DWD ICON via Open-Meteo; air quality from CAMS (Indian AQI from PM2.5 and PM10). A snapshot taken ${DATA.t0.replace('T',' ')} IST on a ${STEP}° grid, smoothed between points. Not an official forecast or warning: for official warnings and advisories follow the India Meteorological Department (mausam.imd.gov.in). Provided as is, free for the public, without warranty.</p><p class="note"><b>Credits:</b> weather data by Open-Meteo.com, ECMWF (CC BY 4.0), NOAA GFS and Deutscher Wetterdienst ICON (DWD, CC BY 4.0), air quality from Copernicus CAMS, imagery from NASA EOSDIS GIBS, cyclone data from GDACS, map outlines from Natural Earth and DataMeet. No accounts, cookies or tracking.</p>`}
+function notes(){return `<p class="note">Outside India the map uses a coarser 6° world grid (ECMWF IFS via Open-Meteo, refreshed every 12 hours). Tap a place for its exact forecast. World city names from GeoNames, in English. India's boundary is shown as claimed by the Government of India; other international boundaries are approximate (Natural Earth) and are not an endorsement of any claim.</p><p class="note">Place list from GeoNames (CC BY 4.0). Exact place forecasts and place search by Open-Meteo.com. Cyclone tracks from GDACS, checked every hour. Street map © OpenStreetMap contributors.</p><p class="note"><b>Data:</b> ECMWF IFS 0.25° and AIFS, NOAA GFS and DWD ICON via Open-Meteo; air quality from CAMS (Indian AQI from PM2.5 and PM10). A snapshot taken ${DATA.t0.replace('T',' ')} IST on a ${STEP}° grid, smoothed between points. Not an official forecast or warning: for official warnings and advisories follow the India Meteorological Department (mausam.imd.gov.in). Provided as is, free for the public, without warranty.</p><p class="note"><b>Credits:</b> weather data by Open-Meteo.com, ECMWF (CC BY 4.0), NOAA GFS and Deutscher Wetterdienst ICON (DWD, CC BY 4.0), air quality from Copernicus CAMS, imagery from NASA EOSDIS GIBS, cyclone data from GDACS, map outlines from Natural Earth and DataMeet. No accounts, cookies or tracking.</p>`}
 const fmtLL=(lat,lon)=>Math.abs(lat).toFixed(2)+'°'+(lat<0?'S':'N')+', '+Math.abs(lon).toFixed(2)+'°'+(lon<0?'W':'E');
 const stateOf=p=>p&&p[3]>=0&&PL.states[p[3]]||'';
 function gridNow(o,lat,lon){
@@ -1093,7 +1302,7 @@ const LIVE=new Map(),IFS='ecmwf_ifs025',AIFS='ecmwf_aifs025_single';
 function fetchLive(lat,lon,marine){
   const la=lat.toFixed(2),lo=lon.toFixed(2),key=la+','+lo+(marine?'m':''),c=LIVE.get(key);  // rounded to about 1 km
   if(c&&Date.now()-c.t<30*60e3)return c.p;
-  const tz='&timezone=Asia%2FKolkata';
+  const tz=inGrid(GI,lat,lon,1)?'&timezone=Asia%2FKolkata':'&timezone=auto';
   const f=fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}${tz}&forecast_days=10&models=${IFS},${AIFS}`+
     '&current=temperature_2m,relative_humidity_2m,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m'+
     '&hourly=temperature_2m,precipitation,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
@@ -1104,7 +1313,11 @@ function fetchLive(lat,lon,marine){
 }
 const gv=(blk,k,m)=>{if(!blk)return null;const a=blk[k+'_'+m];return a!==undefined?a:(m===IFS&&blk[k]!==undefined?blk[k]:null)};
 const istDate=t=>new Date(t.length===10?t+'T00:00:00+05:30':t+':00+05:30');
-function nowIdx(h){if(!h||!h.time)return -1;const n=Date.now();let k=0;for(let i=0;i<h.time.length;i++){if(istDate(h.time[i]).getTime()<=n)k=i;else break}return k}
+// times in an exact forecast are local to the place (IST in India); LOFF is its UTC offset in seconds
+let LOFF=19800;
+const locDate=t=>new Date(Date.parse((t.length===10?t+'T00:00':t)+':00Z')-LOFF*1000);
+const fmtDayL=(t,i)=>i===0?'Today':new Date(t.slice(0,10)+'T12:00:00Z').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+function nowIdx(h){if(!h||!h.time)return -1;const n=Date.now();let k=0;for(let i=0;i<h.time.length;i++){if(locDate(h.time[i]).getTime()<=n)k=i;else break}return k}
 function meteo(h){
   const T=h&&h.time;if(!T)return '';
   const tt=gv(h,'temperature_2m',IFS),rr=gv(h,'precipitation',IFS);if(!tt)return '';
@@ -1115,7 +1328,7 @@ function meteo(h){
   let path='',pen=false,bars='',days='';
   t.forEach((v,i)=>{if(v==null){pen=false;return}path+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true});
   r.forEach((v,i)=>{if(v>0){const hh=Math.max(1.5,v/rmax*26);bars+=`<rect x="${(X(i)-1.6).toFixed(1)}" y="${(100-hh).toFixed(1)}" width="3.2" height="${hh.toFixed(1)}" fill="#3B8CFF" opacity=".8"/>`}});
-  for(let i=0;i<N;i++){const d=istDate(T[i0+i]);if(T[i0+i].endsWith('T00:00')){days+=`<line x1="${X(i)}" x2="${X(i)}" y1="8" y2="102" stroke="#C9D4DF" stroke-dasharray="2 3"/><text x="${X(i)+3}" y="114" font-size="9.5" fill="#5C6B7A">${fmtDay(d,-1)}</text>`}}
+  for(let i=0;i<N;i++){if(T[i0+i].endsWith('T00:00')){days+=`<line x1="${X(i)}" x2="${X(i)}" y1="8" y2="102" stroke="#C9D4DF" stroke-dasharray="2 3"/><text x="${X(i)+3}" y="114" font-size="9.5" fill="#5C6B7A">${fmtDayL(T[i0+i],-1)}</text>`}}
   const imax=t.indexOf(Math.max(...tv)),imin=t.indexOf(Math.min(...tv));
   return `<svg class="meteo" viewBox="0 0 300 120" role="img" aria-label="Next 72 hours: temperature and rain">
   <text x="2" y="${Y(hi)+4}" font-size="9" fill="#5C6B7A">${hi}°</text><text x="2" y="${Y(lo)}" font-size="9" fill="#5C6B7A">${lo}°</text>
@@ -1125,19 +1338,20 @@ function meteo(h){
   <div class="sub" style="margin:-6px 0 10px"><span>Next 72 hours: temperature line and rain bars (ECMWF IFS)</span></div>`;
 }
 function liveHTML(L,o){
-  const F=L.f,c=F.current||{},h=F.hourly,dl=F.daily,i=nowIdx(h);
+  const F=L.f,c=F.current||{},h=F.hourly,dl=F.daily;LOFF=F.utc_offset_seconds!=null?F.utc_offset_seconds:19800;const i=nowIdx(h),ist=LOFF===19800;
   const pick=(k,m)=>{const v=gv(c,k,m);if(v!=null)return v;const a=gv(h,k,m);return a&&i>=0?a[i]:null};
   const t=pick('temperature_2m',IFS),ta=pick('temperature_2m',AIFS),ws=pick('wind_speed_10m',IFS),wd=gv(c,'wind_direction_10m',IFS),wg=gv(c,'wind_gusts_10m',IFS),rh=gv(c,'relative_humidity_2m',IFS),cl=gv(c,'cloud_cover',IFS);
   const M=L.m,wave=M&&M.current&&M.current.wave_height!=null?M.current.wave_height:null,a=o&&o.aqi!=null?aqiInfo(o.aqi):null;
   let fourth;
   if(wave!=null)fourth=`<div class="kv"><small>Waves</small><strong>${wave.toFixed(1)}</strong> <em>m</em></div>`;
+  else if(!o&&dl&&dl.time){const pr=gv(dl,'precipitation_sum',IFS);fourth=`<div class="kv"><small>Rain today</small><strong>${f1(pr?pr[0]:null)}</strong> <em>mm</em></div>`}
   else fourth=`<div class="kv"><small>Air quality</small>${a?`<strong>${f0(o.aqi)}</strong> <span class="badge" style="background:${a[2]}">${a[1]}</span>`:'<strong>–</strong>'}</div>`;
   let rows='';
   if(dl&&dl.time){const wmax=M&&M.daily&&M.daily.wave_height_max;
     for(let d=0;d<dl.time.length;d++){const x=k=>{const a=gv(dl,k,IFS);return a?a[d]:null},y=k=>{const a=gv(dl,k,AIFS);return a?a[d]:null};
-      rows+=`<tr><td>${fmtDay(istDate(dl.time[d]),d)}</td><td class="p">${f0(x('temperature_2m_max'))}° / ${f0(x('temperature_2m_min'))}°</td><td class="a">${f0(y('temperature_2m_max'))}° / ${f0(y('temperature_2m_min'))}°</td><td><span class="p">${f1(x('precipitation_sum'))}</span> · <span class="a">${f1(y('precipitation_sum'))}</span></td>${wmax?`<td>${wmax[d]==null?'–':wmax[d].toFixed(1)}</td>`:''}</tr>`}}
-  const hhmm=L.at.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'});
-  return `<div class="sub" style="margin:0"><span class="livetag">LIVE</span> <span>Exact point forecast: ECMWF IFS and AIFS via Open-Meteo</span> · <span>updated</span> <span>${hhmm} IST</span></div>
+      rows+=`<tr><td>${fmtDayL(dl.time[d],d)}</td><td class="p">${f0(x('temperature_2m_max'))}° / ${f0(x('temperature_2m_min'))}°</td><td class="a">${f0(y('temperature_2m_max'))}° / ${f0(y('temperature_2m_min'))}°</td><td><span class="p">${f1(x('precipitation_sum'))}</span> · <span class="a">${f1(y('precipitation_sum'))}</span></td>${wmax?`<td>${wmax[d]==null?'–':wmax[d].toFixed(1)}</td>`:''}</tr>`}}
+  const hhmm=ist?L.at.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'}):new Date(L.at.getTime()+LOFF*1000).toISOString().slice(11,16);
+  return `<div class="sub" style="margin:0"><span class="livetag">LIVE</span> <span>Exact point forecast: ECMWF IFS and AIFS via Open-Meteo</span> · <span>updated</span> <span>${hhmm} ${ist?'IST':''}</span>${ist?'':' <span>(local time at this place)</span>'}</div>
   <div class="now">
    <div class="kv"><small>Temperature</small><strong class="p">${f1(t)}°</strong> <em class="a">AI ${f1(ta)}°</em></div>
    <div class="kv"><small>Wind</small><strong>${f0(ws)}</strong> <em>km/h ${wd==null?'':DIRS[Math.round(wd/22.5)%16]}</em>${wg!=null?`<br><em>gust</em> <em>${f0(wg)} km/h</em>`:''}</div>
@@ -1158,7 +1372,7 @@ function panel(){
   $('#side').innerHTML=`${title}
   <div class="sub">${st?`<span>${st}</span> · `:''}${fmtLL(lat,lon)} · <button class="linkbtn" id="savedef" style="font-size:12px">Make this my default place</button></div>
   <div id="livebox">${o?gridNow(o,lat,lon):''}<div class="sub" id="livemsg">Loading the exact forecast for this spot…</div></div>
-  ${o?airPanel(o)+soilPanel(o.soil)+extPanel(lat,lon):''}
+  ${o?airPanel(o)+soilPanel(o.soil)+extPanel(lat,lon)+ensoPanel(lat,lon):''}
   ${notes()}`;
   fetchLive(lat,lon,marine).then(L=>{
     if(!S.sel||S.sel[0].toFixed(4)+','+S.sel[1].toFixed(4)!==key)return;
@@ -1218,8 +1432,8 @@ function extPanel(lat,lon){
   <table><thead><tr><th>Week</th><th>Mean temp</th><th>Rain mm</th></tr></thead><tbody>${r}</tbody></table>`;
 }
 
-const ss=$('#satsel');SATLIST.forEach((o,i)=>{const op=document.createElement('option');op.value=i;op.textContent=o.label+' · '+o.date;ss.appendChild(op)});
-ss.onchange=()=>{loadSat(+ss.value);sync()};
+const ss=$('#satsel');SATSRC.forEach((o,i)=>{const op=document.createElement('option');op.value=i;op.textContent=o.name;ss.appendChild(op)});
+ss.onchange=()=>{S.satI=+ss.value;S.t=SATDAYS-1;sync()};
 /* rules modal + cyclone status */
 const brandP=document.querySelector('.brand p');
 const rb=document.createElement('button');rb.className='linkbtn';rb.textContent='Data sources and credits';rb.style.cssText='display:block;pointer-events:auto;margin-top:4px';brandP.after(rb);
@@ -1231,8 +1445,93 @@ $('#termsbtn').onclick=()=>$('#terms').classList.add('open');$('#tx').onclick=()
 $('#terms').addEventListener('click',e=>{if(e.target.id==='terms')$('#terms').classList.remove('open')});
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#terms').classList.remove('open')});
 
+/* ---------- El Niño and India: status, outlook and usual effects ---------- */
+const ENSO=DATA.enso||{};
+// IMD table "Southwest monsoon rainfall during El Niño years" (% departure from the long period average)
+const NINO_YRS=[[1951,-13.2],[1953,10.7],[1957,-.5],[1963,4.4],[1965,-18.6],[1968,-8],[1972,-22.3],[1976,1.9],[1982,-11.4],[1987,-14.3],[1991,-1.4],[1994,13.9],[1997,.2],[2002,-20.9],[2004,-9.6],[2015,-12.7],[2023,-5.3]];
+const ENSO_REG=[['All India',null],['Tamil Nadu and Puducherry',[8,13.6,76.2,80.4]],['South peninsula',[8,18,73,85]],['Central India',[18,25,74,85]],['Northwest India',[23,33,69,80]],['East and northeast India',[20,28,85,97]]];
+function inPoly(lat,lon,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[0]>lat)!==(b[0]>lat)&&lon<(b[1]-a[1])*(lat-a[0])/(b[0]-a[0])+a[1])c=!c}return c}
+const INDIA_PTS=(()=>{const r=[];for(let y=0;y<NY;y++)for(let x=0;x<NX;x++){const la=LAT0+y*STEP,lo=LON0+x*STEP;if(DATA.indiaMain&&inPoly(la,lo,DATA.indiaMain))r.push(y*NX+x)}return r})();
+function regMean(F,box){let s=0,n=0;
+  const idx=box?[...Array(NX*NY).keys()].filter(i=>{const la=LAT0+Math.floor(i/NX)*STEP,lo=LON0+(i%NX)*STEP;return la>=box[0]&&la<=box[1]&&lo>=box[2]&&lo<=box[3]}):INDIA_PTS;
+  for(const i of idx){const v=F[i];if(v!=null){s+=v;n++}}return n?s/n:null}
+function ensoStrength(v){return v==null?'–':v>=2?'Very strong El Niño':v>=1.5?'Strong El Niño':v>=1?'Moderate El Niño':v>=.5?'Weak El Niño':v>-.5?'Neutral':v>-1?'Weak La Niña':v>-1.5?'Moderate La Niña':'Strong La Niña'}
+const sgn=(v,n)=>v==null?'–':(v>0?'+':'')+v.toFixed(n==null?1:n);
+const pct=v=>v==null?'–':Math.round(v)+'%';
+function ensoChart(){
+  const R=(ENSO.roni||[]).slice(-24),M=ENSO.model&&ENSO.model.nino34?ENSO.model:null;
+  const n=R.length+(M?M.months.length:0);if(!n)return '';
+  const w=640,h=210,pl=34,pr=8,pt=12,pb=40,bw=(w-pl-pr)/n,ys=v=>pt+(h-pt-pb)*(3-v)/6;
+  let g='';
+  for(const v of [-2,-1,0,1,2,3]){g+=`<line x1="${pl}" x2="${w-pr}" y1="${ys(v)}" y2="${ys(v)}" stroke="${v===0?'#8796A5':'#E3E8ED'}" stroke-width="1"/><text x="${pl-5}" y="${ys(v)+4}" text-anchor="end" font-size="10" fill="#5C6B7A">${v>0?'+':''}${v}</text>`}
+  g+=`<line x1="${pl}" x2="${w-pr}" y1="${ys(.5)}" y2="${ys(.5)}" stroke="#8a4f9e" stroke-dasharray="3 3"/><line x1="${pl}" x2="${w-pr}" y1="${ys(-.5)}" y2="${ys(-.5)}" stroke="#2f6fd0" stroke-dasharray="3 3"/>`;
+  R.forEach((r,i)=>{const v=r[2],x=pl+i*bw+1,y0=ys(0),y1=ys(v);g+=`<rect x="${x.toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${Math.abs(y1-y0).toFixed(1)}" fill="${v>=.5?'#8a4f9e':v<=-.5?'#2f6fd0':'#9AA8B6'}"><title>${r[0]} ${r[1]}: ${sgn(v,2)}</title></rect>`;
+    if(i%3===0)g+=`<text x="${(x+bw/2).toFixed(1)}" y="${h-pb+13}" font-size="9.5" text-anchor="middle" fill="#5C6B7A">${r[0]}</text><text x="${(x+bw/2).toFixed(1)}" y="${h-pb+24}" font-size="9.5" text-anchor="middle" fill="#5C6B7A">${String(r[1]).slice(2)}</text>`});
+  if(M){let d='';M.nino34.forEach((v,k)=>{if(v==null)return;const x=pl+(R.length+k)*bw+bw/2;d+=(d?'L':'M')+x.toFixed(1)+' '+ys(v).toFixed(1);
+      g+=`<circle cx="${x.toFixed(1)}" cy="${ys(v).toFixed(1)}" r="3" fill="#0f8f85"><title>${M.months[k]}: ${sgn(v)}</title></circle><text x="${x.toFixed(1)}" y="${h-pb+13}" font-size="9.5" text-anchor="middle" fill="#0f8f85">${monthLabel(M.months[k]).slice(0,3)}</text>`});
+    g+=`<path d="${d}" fill="none" stroke="#0f8f85" stroke-width="2" stroke-dasharray="5 3"/>`;
+    const xs=pl+R.length*bw;g+=`<line x1="${xs}" x2="${xs}" y1="${pt}" y2="${h-pb}" stroke="#8796A5" stroke-dasharray="2 2"/>`}
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="El Niño index, past seasons and model outlook" style="max-width:100%;display:block;margin:6px 0">${g}</svg>
+  <div class="ens-key"><span><i style="background:#8a4f9e"></i>El Niño (+0.5 or more)</span> <span><i style="background:#2f6fd0"></i>La Niña (−0.5 or less)</span> <span><i style="background:#9AA8B6"></i>Neutral</span>${M?' <span><i style="background:#0f8f85"></i>Model outlook (ECMWF SEAS5, Niño-3.4)</span>':''}</div>`}
+function histChart(){
+  const w=640,h=170,pl=34,pb=28,pt=8,bw=(w-pl-8)/NINO_YRS.length,ys=v=>pt+(h-pt-pb)*(25-v)/50;let g='';
+  for(const v of [-20,-10,0,10,20])g+=`<line x1="${pl}" x2="${w-8}" y1="${ys(v)}" y2="${ys(v)}" stroke="${v===0?'#8796A5':'#E3E8ED'}"/><text x="${pl-5}" y="${ys(v)+4}" text-anchor="end" font-size="10" fill="#5C6B7A">${v>0?'+':''}${v}%</text>`;
+  NINO_YRS.forEach(([y,v],i)=>{const x=pl+i*bw+2,a=ys(0),b=ys(v);g+=`<rect x="${x.toFixed(1)}" y="${Math.min(a,b).toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${Math.abs(a-b).toFixed(1)}" fill="${v<=-10?'#8c5a28':v<-4?'#c9a26b':v>4?'#2f8fb0':'#9AA8B6'}"><title>${y}: ${sgn(v)}%</title></rect><text x="${(x+bw/2-2).toFixed(1)}" y="${h-pb+13}" font-size="9" text-anchor="middle" fill="#5C6B7A">${String(y).slice(2)}</text>`});
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Monsoon rain in El Niño years" style="max-width:100%;display:block;margin:6px 0">${g}</svg>
+  <div class="ens-key"><span><i style="background:#8c5a28"></i>Deficient (10% or more below)</span> <span><i style="background:#c9a26b"></i>Below normal</span> <span><i style="background:#9AA8B6"></i>Normal</span> <span><i style="background:#2f8fb0"></i>Above normal</span></div>`}
+function ensoOutlookTable(){
+  if(!EI)return `<p class="note">The month-by-month map outlook for India appears after the next data refresh.</p>`;
+  const head=EI.months.map(m=>`<th>${monthLabel(m)}</th>`).join('');
+  const row=(F,f)=>ENSO_REG.map(([n,b])=>`<tr><td>${n}</td>${EI.months.map((m,k)=>`<td>${f(regMean(F[k],b))}</td>`).join('')}</tr>`).join('');
+  return `<h3>Rain compared with normal (100% = normal)</h3><div class="ens-scroll"><table class="ens-t"><thead><tr><th>Region</th>${head}</tr></thead><tbody>${row(EI.rpct,pct)}</tbody></table></div>
+  <h3>Temperature compared with normal (°C)</h3><div class="ens-scroll"><table class="ens-t"><thead><tr><th>Region</th>${head}</tr></thead><tbody>${row(EI.tano,v=>sgn(v))}</tbody></table></div>
+  <p class="note">ECMWF SEAS5 seasonal forecast (ensemble mean) via Open-Meteo, compared with the model's own normal for each month. Regions are approximate boxes on a 2.5° grid. In months that are normally almost dry, the rain percentage is left blank.</p>`}
+function ensoPage(){
+  const c=ENSO.cpc||{},wk=ENSO.weekly,R=ENSO.roni||[],last=R[R.length-1],M=ENSO.model;
+  const now=wk?wk.nino34:last?last[2]:null;
+  const dmi=M&&M.dmi?M.dmi.map((v,k)=>`<td>${sgn(v)}</td>`).join(''):'';
+  return `<h2 id="pgt">El Niño and India</h2>
+<p class="sub" style="color:#5C6B7A">How warm the Pacific Ocean is now, what the models expect next, and how El Niño usually changes rain and temperature in India.</p>
+<div class="ens-grid">
+ <div class="ens-kv"><small>Official status (NOAA CPC)</small><strong>${c.alert||'–'}</strong></div>
+ <div class="ens-kv"><small>Strength now</small><strong>${ensoStrength(now)}</strong></div>
+ <div class="ens-kv"><small>Niño-3.4 sea temperature, latest week</small><strong>${wk?sgn(wk.nino34)+'°C':'–'}</strong>${wk?` <em>${wk.date}</em>`:''}</div>
+ <div class="ens-kv"><small>3-month index (RONI)</small><strong>${last?sgn(last[2],2):'–'}</strong>${last?` <em>${last[0]} ${last[1]}</em>`:''}</div>
+</div>
+${c.synopsis?`<p class="ens-q">“${c.synopsis}”</p><p class="note" style="margin-top:2px"><span>NOAA Climate Prediction Center, ENSO discussion</span>${c.issued?` · <span>${c.issued}</span>`:''}</p>`:''}
+<div class="ens-btns"><button class="chip" data-ensl="enso_r">Show rain outlook on the map</button><button class="chip" data-ensl="enso_t">Show temperature outlook on the map</button><button class="chip" data-ensl="sat">Show flood and damage satellite pictures</button></div>
+<h3>El Niño index: past seasons and outlook</h3>
+${ensoChart()}
+${dmi?`<h3>Indian Ocean Dipole outlook (model)</h3><div class="ens-scroll"><table class="ens-t"><thead><tr><th>Month</th>${M.months.map(m=>`<th>${monthLabel(m)}</th>`).join('')}</tr></thead><tbody><tr><td>Dipole index (°C)</td>${dmi}</tr></tbody></table></div><p class="note">A positive dipole (+0.4 or more: warm west Indian Ocean) can soften El Niño's drying of the monsoon. A negative dipole can add to it.</p>`:''}
+<h3>Outlook for India, month by month</h3>
+${ensoOutlookTable()}
+<h3>What El Niño usually does in India</h3>
+<ul class="ens-ul">
+<li><b>Summer monsoon (June to September):</b> <span>a higher chance of below-normal rain and long dry spells. In IMD's list of 17 El Niño years since 1951, 7 had a deficient monsoon (10% or more below normal) and 3 had above-normal rain. A positive Indian Ocean Dipole can offset El Niño, as in 1997.</span></li>
+<li><b>Northeast monsoon (October to December):</b> <span>for Tamil Nadu, Puducherry, Kerala and coastal Andhra Pradesh. Studies find El Niño years tend to bring more northeast monsoon rain than La Niña years, but it changes a lot from year to year.</span></li>
+<li><b>Winter (December to February):</b> <span>usually warmer than normal, with fewer cold-wave days in north and central India.</span></li>
+<li><b>Hot season (March to May):</b> <span>after a strong El Niño winter, more heatwave days are likely.</span></li>
+</ul>
+<h3>Monsoon rain in El Niño years (IMD)</h3>
+${histChart()}
+<h3>This El Niño: 2026 to 2027</h3>
+<ul class="ens-ul">
+<li><span>The 2026 summer monsoon ended about 13% below normal, the weakest since 2015, with the largest shortfalls in east and northeast India and the south peninsula (IMD, 30 Sep 2026).</span></li>
+<li><span>IMD's winter outlook (30 Nov 2026): night and day temperatures above normal over most of India, fewer cold-wave days in northwest and central India, and December rain over the south peninsula likely below normal.</span></li>
+<li><span>The World Meteorological Organization (November 2026) expects El Niño to last through early 2027 (about 80% chance in March to May 2027) and La Niña is very unlikely.</span></li>
+<li><span>What this means for the 2027 monsoon is not known yet. IMD issues its first monsoon forecast in April.</span></li>
+</ul>
+<p class="note"><b class="flag">Not an official forecast.</b> Seasonal outlooks give chances, not certainties, and local rain can differ from the regional pattern. For official long-range forecasts follow the India Meteorological Department (mausam.imd.gov.in).</p>
+<p class="note"><b>Sources:</b> NOAA Climate Prediction Center (RONI, weekly Niño-3.4, ENSO discussion), ECMWF SEAS5 seasonal forecast via Open-Meteo.com (CC BY 4.0), India Meteorological Department, World Meteorological Organization. Data updated: ${(ENSO.updated||'').replace('T',' ')} IST.</p>`}
+function ensoPanel(lat,lon){
+  if(!EI)return '';
+  const r=EI.months.map((m,k)=>{const a=bilG(GI,EI.rpct[k],lat,lon),t=bilG(GI,EI.tano[k],lat,lon);return `<tr><td>${monthLabel(m)}</td><td>${pct(a)}</td><td>${sgn(t)}°</td></tr>`}).join('');
+  return `<h3 style="font:700 14px var(--font-d);margin:16px 0 4px">El Niño season outlook</h3><div class="sub" style="margin-bottom:6px">ECMWF SEAS5 monthly outlook compared with normal. Shows the likely tilt only. <button class="linkbtn" data-p="enso" style="font-size:12px">About El Niño</button></div>
+  <table><thead><tr><th>Month</th><th>Rain vs normal</th><th>Temp vs normal</th></tr></thead><tbody>${r}</tbody></table>`;
+}
 /* site pages */
 const PAGES={
+enso:ensoPage,
 about:()=>`<h2 id="pgt">About Vaanvali</h2><p style="color:#5C6B7A">Weather Intelligence for India</p>
 <p>Vaanvali is an independent weather information and forecast visualisation initiative developed under the TRIVISTA brand of SSTECH SALEM COMMERCIAL PRIVATE LIMITED.</p>
 <p>Our objective is to make weather information, numerical weather prediction outputs and rainfall insights more accessible to the public through a modern digital platform. The platform brings together publicly available and appropriately licensed meteorological datasets from international weather forecasting sources.</p>
@@ -1249,6 +1548,7 @@ privacy:()=>`<h2 id="pgt">Privacy Policy</h2>
 <p>Vaanvali has no accounts, no cookies and no analytics, and it does not sell or share personal data.</p>
 <h3>Location</h3><p>If you press "My location", your browser asks for permission and gives the position to the page. The page uses it only on your device to show your forecast. It is not sent to our servers.</p>
 <h3>Forecasts for a place you choose</h3><p>When you open a place, your browser asks Open-Meteo (open-meteo.com) directly for that spot's forecast, sending only its coordinates rounded to about 1 km. When you search for a name that is not in the built-in place list, the name you typed is sent to the Open-Meteo place search. Open-Meteo receives your IP address, as any website you connect to does. None of this is sent to us.</p>
+<h3>Satellite pictures</h3><p>When you open the satellite view, picture tiles are loaded from NASA (gibs.earthdata.nasa.gov) and, for the sharp photo map, from Esri (server.arcgisonline.com). Those servers receive your IP address and the map area being viewed, and their own privacy policies apply.</p>
 <h3>Street map</h3><p>When you zoom in close, map pictures are loaded from the OpenStreetMap tile servers (tile.openstreetmap.org), which receive your IP address and the map area being viewed. OpenStreetMap's own privacy policy applies to those requests.</p>
 <h3>Saved settings</h3><p>Your chosen layer, model and default place are stored in your browser's local storage on your own device. You can clear them from the panel, or by clearing site data in your browser.</p>
 <h3>Technical data</h3><p>The host of the site may keep standard server logs (such as IP address and time) for security. If the site later adds accounts, alerts by phone or email, or analytics, this policy will be updated with notice and consent as required by the Digital Personal Data Protection Act, 2023.</p>
@@ -1281,12 +1581,14 @@ updates:()=>{
 };
 function openPage(k){if(k==='terms'){$('#terms').classList.add('open');return}if(k==='sources'){$('#modal').classList.add('open');return}$('#pgb').innerHTML=PAGES[k]();$('#pg').classList.add('open');$('#pgb').scrollTop=0}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)openPage(b.dataset.p)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ensl]');if(!b)return;$('#pg').classList.remove('open');const k=b.dataset.ensl;
+  S.layer=k;if(k==='sat'){S.satI=SATSRC.findIndex(x=>x.k==='flood');$('#satsel').value=S.satI;S.t=SATDAYS-1}else S.t=0;sync()});
 $('#pgx').onclick=()=>$('#pg').classList.remove('open');
 $('#pg').addEventListener('click',e=>{if(e.target.id==='pg')$('#pg').classList.remove('open')});
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#pg').classList.remove('open')});
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.n;
   if(n==='home'){$('#reset').click();return}
-  if(n==='about'||n==='updates'||n==='sources'){openPage(n);return}
+  if(n==='about'||n==='updates'||n==='sources'||n==='enso'){openPage(n);return}
   if(n==='live'){S.layer='temp';S.t=0;if(S.model==='diff')S.model='ifs'}
   if(n==='forecast'){S.layer='temp';S.t=Math.max(1,S.t);if(S.model==='diff')S.model='ifs';if(!S.sel)go(13.08,80.27,'Chennai')}
   if(n==='rain'){S.layer='rain';S.t=Math.max(1,S.t)}
@@ -1331,7 +1633,7 @@ const SEASONS=[
 
 function cycStatus(){
   const act=DATA.cyc.filter(c=>c.current),u=utcToIst((DATA.cycUpdated||'').replace(' UTC',''));
-  $('#cysttxt').innerHTML='<span>'+(act.length?act.length+' active cyclone(s) in the region':'No active cyclone in the Indian Ocean. Dashed lines show '+DATA.cyc.length+' storms from the last 60 days (GDACS).')+'</span>'+(u?'<br><span>Cyclone data checked</span> <span>'+fmtDay(u,-1)+' '+istHM(u)+' IST</span>':'');
+  $('#cysttxt').innerHTML='<span>'+(act.length?act.length+' active cyclone(s) worldwide':'No active cyclone anywhere in the world right now. Dashed lines show '+DATA.cyc.length+' recent storms (GDACS).')+'</span>'+(u?'<br><span>Cyclone data checked</span> <span>'+fmtDay(u,-1)+' '+istHM(u)+' IST</span>':'');
   const box=$('#cyact');box.innerHTML='';
   act.forEach(c=>{const b=document.createElement('button');b.className='chip';b.innerHTML='🌀 <span>Follow storm</span> '+cyName(c);b.onclick=()=>stormPanel(c);box.appendChild(b)});
   const sv=ssel.value;ssel.innerHTML='';DATA.cyc.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=cyName(c)+' ('+(c.from||'').slice(5)+')';ssel.appendChild(o)});if(sv)ssel.value=sv;
@@ -1358,7 +1660,16 @@ const ALLC=CITIES.concat(MORECITIES);
 const PL={list:ALLC.map((c,i)=>[c[0],c[1],c[2],-1,1000-i,'']),states:[],keys:null};
 const fold=x=>x.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}\p{M} ]+/gu,' ').replace(/\s+/g,' ').trim();
 function indexPlaces(){PL.keys=PL.list.map(p=>[fold(p[0])].concat(p[5]?p[5].split('|').map(fold):[]))}
-fetch('places.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{PL.list=j.p;PL.states=j.s;indexPlaces();redraw(false);if(S.sel&&!S.storm)panel()}).catch(()=>indexPlaces());
+// world cities (GeoNames, 100,000 people and over, and every capital), names in English: [.., country index, ..]
+PL.in=null;PL.w=null;
+function mergePlaces(){
+  const a=PL.in||{p:PL.list,s:PL.states},w=PL.w;
+  if(!w){PL.list=a.p;PL.states=a.s}
+  else{const o=a.s.length;PL.states=a.s.concat(w.c);PL.list=a.p.concat(w.p.map(p=>[p[0],p[1],p[2],p[3]+o,p[4],p[5]])).sort((x,y)=>y[4]-x[4])}
+  indexPlaces();redraw(false);
+}
+fetch('places.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{PL.in={p:j.p,s:j.s};mergePlaces();if(S.sel&&!S.storm)panel()}).catch(()=>indexPlaces());
+fetch('world_places.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(j&&j.p&&j.c){PL.w=j;if(PL.in||!PL.list.length)mergePlaces();else{const t=setInterval(()=>{if(PL.in){clearInterval(t);mergePlaces()}},300);setTimeout(()=>{clearInterval(t);mergePlaces()},8000)}}}).catch(()=>{});
 function searchPlaces(q){
   const n=fold(q);if(!n)return[];if(!PL.keys)indexPlaces();
   const out=[];
@@ -1388,11 +1699,11 @@ function choose(it){if(!it)return;hideSugg();PI.value=it.p[0];PI.blur();
   if(it.web){go(it.p[1],it.p[2],it.p[0]);S.selPlace=null}else selectPlace(it.p,true)}
 function webSearch(q){
   clearTimeout(geoT);geoQ=q;
-  geoT=setTimeout(()=>{fetch('https://geocoding-api.open-meteo.com/v1/search?count=10&language=en&format=json&countryCode=IN&name='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{
+  geoT=setTimeout(()=>{fetch('https://geocoding-api.open-meteo.com/v1/search?count=10&language=en&format=json&name='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{
     if(PI.value.trim()!==geoQ)return;
     const have=SGI.slice();
     for(const g of j.results||[]){if(have.some(h=>Math.abs(h.p[1]-g.latitude)<.03&&Math.abs(h.p[2]-g.longitude)<.03))continue;
-      have.push({p:[g.name,g.latitude,g.longitude,-1,(g.population||0)/1000,''],st:[g.admin2,g.admin1].filter(Boolean).join(', '),web:true});if(have.length>=10)break}
+      have.push({p:[g.name,g.latitude,g.longitude,-1,(g.population||0)/1000,''],st:(g.country_code==='IN'?[g.admin2,g.admin1]:[g.admin1,g.country]).filter(Boolean).join(', '),web:true});if(have.length>=10)break}
     showSugg(have,have.length?'':'No match. Try another spelling, or type latitude, longitude such as 13.08, 80.27.');
   }).catch(()=>{if(!SGI.length)showSugg([],'No match. Try another spelling, or type latitude, longitude such as 13.08, 80.27.')})},350);
 }
@@ -1428,7 +1739,7 @@ $('#play').onclick=()=>{
   if(playT){stopPlay();return}
   if(NOTIME(S.layer)){toast('This layer has no forecast days. Pick temperature, rain, wind, humidity or the pollution forecast.');return}
   $('#play').textContent='Pause';
-  playT=setInterval(()=>{if(NOTIME(S.layer)){stopPlay();return}const rg=(TRANGE[S.layer]||[0,ND]).slice();if(!isExt(S.layer)&&S.layer!=='aqf')rg[1]=Math.min(rg[1],MAXD());S.t=S.t>=rg[1]?rg[0]:S.t+1;sync()},1500)};
+  playT=setInterval(()=>{if(NOTIME(S.layer)){stopPlay();return}const rg=(TRANGE[S.layer]||[0,ND]).slice();if(!isExt(S.layer)&&!isEnso(S.layer)&&S.layer!=='sat'&&S.layer!=='rcloud'&&S.layer!=='aqf')rg[1]=Math.min(rg[1],MAXD());S.t=S.t>=rg[1]?rg[0]:S.t+1;sync()},1500)};
 
 /* storm replay */
 const ssel=$('#stormsel');
@@ -1485,7 +1796,8 @@ cycStatus();
 resize();
 S.zoom=2.3;setR();
 {const a=DATA.cyc.find(c=>c.current);if(a)setTimeout(()=>toast('Active cyclone '+cyName(a)+'. Press Follow storm on the right to see its track.'),1500)}
-{const pf=loadPrefs();if(pf.layer&&LAYERS.some(l=>l[0]===pf.layer))S.layer=pf.layer;if(pf.model)S.model=pf.model;}
+{const pf=loadPrefs();if(pf.layer&&LAYERS.some(l=>l[0]===pf.layer))S.layer=pf.layer;if(pf.model)S.model=pf.model;
+ if(pf.satI>=0&&pf.satI<SATSRC.length){S.satI=pf.satI;$('#satsel').value=pf.satI}if(S.layer==='sat')S.t=SATDAYS-1;}
 sync();{const pf=loadPrefs();const pl=pf.place||[13.08,80.27,'Chennai'];select(pl[0],pl[1],pl[2]);}
 requestAnimationFrame(frame);
 S.dirty=true;
@@ -1511,6 +1823,8 @@ function rules(t,L){const l=L?'hi':'ta';let m;
  if(m=t.match(/^No active cyclone in the Indian Ocean\. Dashed lines show (\d+) storms from the last 60 days \(GDACS\)\.$/))return L?'हिंद महासागर में कोई सक्रिय चक्रवात नहीं है। बिंदीदार रेखाएँ पिछले 60 दिनों के '+m[1]+' चक्रवात (GDACS) दिखाती हैं।':'இந்தியப் பெருங்கடலில் செயலில் உள்ள புயல் இல்லை. புள்ளிக்கோடுகள் கடந்த 60 நாட்களின் '+m[1]+' புயல்களைக் காட்டுகின்றன (GDACS).';
  if(m=t.match(/^Active cyclone (.+)\. Press Follow storm on the right to see its track\.$/))return L?'सक्रिय चक्रवात '+m[1]+'। इसका पथ देखने के लिए दाईं ओर "चक्रवात देखें" दबाएँ।':'செயலில் உள்ள புயல் '+m[1]+'. அதன் பாதையைப் பார்க்க வலப்புறம் உள்ள "புயலைப் பின்தொடர்" பொத்தானை அழுத்துங்கள்.';
  if(m=t.match(/^New active cyclone: (.+)\. Press Follow storm to see it\.$/))return L?'नया सक्रिय चक्रवात: '+m[1]+'। देखने के लिए "चक्रवात देखें" दबाएँ।':'புதிய செயலில் உள்ள புயல்: '+m[1]+'. பார்க்க "புயலைப் பின்தொடர்" அழுத்துங்கள்.';
+ if(m=t.match(/^(\d+) active cyclone\(s\) worldwide$/))return L?'दुनिया भर में '+m[1]+' सक्रिय चक्रवात':'உலகெங்கும் '+m[1]+' செயலில் உள்ள புயல்கள்';
+ if(m=t.match(/^No active cyclone anywhere in the world right now\. Dashed lines show (\d+) recent storms \(GDACS\)\.$/))return L?'अभी दुनिया में कहीं भी कोई सक्रिय चक्रवात नहीं है। बिंदीदार रेखाएँ हाल के '+m[1]+' चक्रवात (GDACS) दिखाती हैं।':'இப்போது உலகில் எங்கும் செயலில் உள்ள புயல் இல்லை. புள்ளிக்கோடுகள் சமீபத்திய '+m[1]+' புயல்களைக் காட்டுகின்றன (GDACS).';
  if(m=t.match(/^(\d+) active cyclone\(s\) in the region$/))return L?'क्षेत्र में '+m[1]+' सक्रिय चक्रवात':'பிராந்தியத்தில் '+m[1]+' செயலில் உள்ள புயல்(கள்)';
  if(m=t.match(/^([\d.]+)°N, ([\d.]+)°E · interpolated from ([\d.]+)° grid ·$/))return m[1]+'°வ, '.replace('வ',L?'उ':'வ')+m[2]+'°'+(L?'पू':'கி')+' · '+(L?m[3]+'° ग्रिड से इंटरपोलेट किया गया ·':m[3]+'° கட்டத்திலிருந்து இடைக்கணிக்கப்பட்டது ·');
  if(m=t.match(/^km\/h ([NSEW]{1,3})$/))return 'km/h '+m[1];
@@ -1520,6 +1834,7 @@ function rules(t,L){const l=L?'hi':'ta';let m;
  if(m=t.match(/^(.+) \(now\)$/))return T(m[1],L)+(L?' (अभी)':' (இப்போது)');
  if(m=t.match(/^Warmest of the listed cities today in the ECMWF IFS snapshot: (.+), about (\d+)°C\. Compare ECMWF IFS, AIFS, NOAA GFS and DWD ICON using the model buttons\.$/))return L?'ECMWF IFS स्नैपशॉट में आज सूचीबद्ध शहरों में सबसे गर्म: '+T(m[1],1)+', लगभग '+m[2]+'°C। मॉडल बटनों से ECMWF IFS, AIFS, NOAA GFS और DWD ICON की तुलना करें।':'ECMWF IFS புகைப்படத்தில் இன்று பட்டியலிடப்பட்ட நகரங்களில் மிகவும் வெப்பமானது: '+T(m[1],0)+', சுமார் '+m[2]+'°C. மாதிரிப் பொத்தான்கள் மூலம் ECMWF IFS, AIFS, NOAA GFS மற்றும் DWD ICON ஆகியவற்றை ஒப்பிடுங்கள்.';
  if(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d{1,2} [A-Z][a-z]{2}$/.test(t))return dtok(t,l);
+ if(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d{1,2} [A-Z][a-z]{2} \d\d:\d\d$/.test(t)||/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}$/.test(t))return dtok(t,l);
  if(m=t.match(/^W(\d) · (.+) to (.+)$/))return (L?'सप्ताह ':'வாரம் ')+m[1]+' · '+dtok(m[2],l)+' – '+dtok(m[3],l);
  if(m=t.match(/^(.+?) · (\d{4}-\d\d-\d\d)$/)){return T(m[1],L)+' · '+m[2]}
  if(m=t.match(/^(.+) · static$/))return T(m[1],L)+' · '+T('static',L);

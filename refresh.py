@@ -92,6 +92,20 @@ def fetch_ocean(fetcher=get):
     o['t']=ist.strftime('%Y-%m-%dT%H:%M')
     return o
 
+def fetch_hourly(fetcher=get):
+    """Next 48 hours of cloud cover and rain (ECMWF IFS) on the India grid, for the moving rain-cloud view."""
+    h={'cl':[],'pr':[],'time':None}
+    for lat, lon in chunks():
+        url=(f'https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&hourly=cloud_cover,precipitation'
+             '&forecast_hours=48&timezone=Asia%2FKolkata&models=ecmwf_ifs025')
+        for o in many(fetcher(url)):
+            hr=o['hourly']; h['time']=h['time'] or hr['time'][0]
+            h['cl'].append([None if v is None else round(v) for v in hr['cloud_cover']])
+            h['pr'].append([None if v is None else round(v,1) for v in hr['precipitation']])
+        time.sleep(PAUSE)
+    if len(h['cl'])!=len(PTS): raise RuntimeError('hourly: wrong point count')
+    return h
+
 def age_minutes(path):
     try:
         t0=json.load(open(path))['t0']
@@ -118,6 +132,10 @@ def main(snapshot='data_snapshot.json', out='data_live.json', fetcher=get, max_a
             if prev: d['ocean']=prev
         except Exception:
             pass
+    try:
+        d['hr']=fetch_hourly(fetcher)
+    except Exception as e:  # extra view: keep running without it
+        print('hourly cloud fetch failed:', e, file=sys.stderr); d.pop('hr', None)
     ist=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
     d['t0']=ist.strftime('%Y-%m-%dT%H:%M')
     json.dump(d, open(out+'.tmp','w'), separators=(',',':'))
