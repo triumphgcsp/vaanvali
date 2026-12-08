@@ -715,8 +715,11 @@ function drawClouds(busy){
    Tiles are drawn onto the globe in small pieces so they follow its curve at every zoom. */
 const GIBSB='https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/';
 const ESRI={kind:'esri',maxz:17};
-const GB=(id,ext,lv,time)=>({kind:'gibs',id,ext,lv,time});
+const GB=(id,ext,lv,time,o)=>Object.assign({kind:'gibs',id,ext,lv,time},o||{});
+const N20='VIIRS_NOAA20_CorrectedReflectance_TrueColor',N21='VIIRS_NOAA21_CorrectedReflectance_TrueColor',NPP='VIIRS_SNPP_CorrectedReflectance_TrueColor';
 const SATSRC=[
+ // default: three VIIRS satellites of the chosen day stacked, with the day before underneath, so the black gaps between passes are filled
+ {k:'best',name:'Latest clear view (3 satellites, gaps filled)',daily:true,src:[GB(N20,'jpg',9,null,{off:1,mask:true}),GB(NPP,'jpg',9,null,{mask:true}),GB(N21,'jpg',9,null,{mask:true}),GB(N20,'jpg',9,null,{mask:true})],credit:'NASA EOSDIS GIBS',note:'The afternoon pictures of NOAA-20, NOAA-21 and Suomi NPP for the chosen day, with the day before filling any gap between passes. Move the day slider to compare days before and after a storm or flood. Zoomed in past city level the picture gets blurry; use the sharp photo map for streets.'},
  {k:'tc',name:'True colour, daily (NOAA-20 VIIRS)',daily:true,src:[GB('VIIRS_NOAA20_CorrectedReflectance_TrueColor','jpg',9)],credit:'NASA EOSDIS GIBS',note:'A new picture of all India every afternoon (pass near 1:30 pm). Black stripes are gaps between satellite passes. Move the day slider to compare days before and after a storm or flood. Zoomed in past city level the picture gets blurry; use the sharp photo map for streets.'},
  {k:'tc21',name:'True colour, daily (NOAA-21 VIIRS)',daily:true,src:[GB('VIIRS_NOAA21_CorrectedReflectance_TrueColor','jpg',9)],credit:'NASA EOSDIS GIBS',note:'A second daily pass, about 50 minutes apart from NOAA-20, so clouds and gaps fall in different places.'},
  {k:'terra',name:'True colour, daily (Terra MODIS, morning)',daily:true,src:[GB('MODIS_Terra_CorrectedReflectance_TrueColor','jpg',9)],credit:'NASA EOSDIS GIBS',note:'Morning pass (near 10:30 am).'},
@@ -740,16 +743,21 @@ function gibsCfg(s){const c=(DATA.gibs||{})[s.id];if(c)return{tms:c.tms,ext:c.ex
 function srcMaxZ(s){return s.kind==='esri'?s.maxz:gibsCfg(s).maxz}
 function srcURL(s,z,x,y){
   if(s.kind==='esri')return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;
-  const c=gibsCfg(s),t=s.time==='yday'?satDate(1):s.time||satDate(satBack());
+  const c=gibsCfg(s),t=s.time==='yday'?satDate(1):s.time||satDate(satBack()+(s.off||0));
   return `${GIBSB}${s.id}/default/${t}/${c.tms}/${z}/${y}/${x}.${c.ext}`}
 // a layer whose tile set guess is wrong gets errors on every tile: then try the other GIBS zoom levels
 function srcFail(s){if(s.kind!=='gibs'||(DATA.gibs||{})[s.id]||s.ok)return;s.err=(s.err||0)+1;if(s.err<4)return;
   if(!s.lvTry){s.lvTry=[s.lv,...[9,8,7,6,5,10,11,12,13].filter(v=>v!==s.lv)];s.lvi=0}
   s.err=0;s.lvi++;if(s.lvi>=s.lvTry.length){s.dead=true;s.lvi=0;if(S.layer==='sat')toast('This satellite picture is not available right now. Try another picture in the list.');return}
   redraw(false)}
-function satTile(s,z,x,y,load){const u=srcURL(s,z,x,y);let t=SATT.get(u);
-  if(!t&&load&&!s.dead){const im=new Image();t={im,ok:false,used:0};
-    im.onload=()=>{t.ok=true;s.ok=true;redraw(false)};im.onerror=()=>{t.bad=true;srcFail(s)};im.src=u;SATT.set(u,t);
+// no-data areas in NASA's JPEG pictures are pure black: make them see-through so the layer below shows
+function maskBlack(im){const c=document.createElement('canvas');c.width=im.naturalWidth||256;c.height=im.naturalHeight||256;const g=c.getContext('2d');g.drawImage(im,0,0);
+  const D=g.getImageData(0,0,c.width,c.height),d=D.data;for(let i=0;i<d.length;i+=4)if(d[i]<7&&d[i+1]<7&&d[i+2]<7)d[i+3]=0;g.putImageData(D,0,0);return c}
+let NOCORS=false;
+function satTile(s,z,x,y,load){const u=srcURL(s,z,x,y),key=s.mask?u+'#m':u;let t=SATT.get(key);
+  if(!t&&load&&!s.dead){const im=new Image();t={im,ok:false,used:0};const mk=s.mask&&!NOCORS;if(mk)im.crossOrigin='anonymous';
+    im.onload=()=>{if(mk){try{t.im=maskBlack(im)}catch(e){}}t.ok=true;s.ok=true;redraw(false)};
+    im.onerror=()=>{if(mk&&!t.retry){t.retry=true;NOCORS=true;const j=new Image();j.onload=()=>{t.im=j;t.ok=true;s.ok=true;redraw(false)};j.onerror=()=>{t.bad=true;srcFail(s)};j.src=u;return}t.bad=true;srcFail(s)};im.src=u;SATT.set(key,t);
     if(SATT.size>700){const old=[...SATT.entries()].sort((a,b)=>a[1].used-b[1].used).slice(0,200);old.forEach(([k])=>SATT.delete(k))}}
   if(t)t.used=performance.now();return t}
 function drawSrc(s,alpha,busy){
