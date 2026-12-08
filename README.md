@@ -4,7 +4,7 @@ Rebuilds the site every 6 hours with fresh forecasts and publishes it on GitHub 
 
 ## What refreshes automatically
 The workflow runs every hour.
-- Every hour: cyclone tracks over the Indian Ocean from GDACS (`cyclones.py` writes `cyclones.json`). An open page re-reads `cyclones.json` every 10 minutes, so a new storm appears without a reload.
+- Every hour: cyclone tracks worldwide from GDACS (past storms: 60 days over the Indian Ocean, 15 days elsewhere) (`cyclones.py` writes `cyclones.json`). An open page re-reads `cyclones.json` every 10 minutes, so a new storm appears without a reload.
 - When the cached forecasts are 5.5 hours old (about every 6 hours): ECMWF IFS, ECMWF AIFS, NOAA GFS, DWD ICON forecasts (10 days, India grid), air quality PM2.5 and PM10, and ocean wind, gusts, pressure and wave height on a 2.5 degree Indian Ocean grid (`refresh.py`). The last good forecast file is kept in the Actions cache between runs.
 - Live in the visitor's browser: when someone opens a place, the exact forecast for that spot (ECMWF IFS and AIFS, hourly for 72 hours and daily for 10 days) comes straight from Open-Meteo. Place search uses the built-in list first and the Open-Meteo place search for anything not in it.
 
@@ -59,3 +59,10 @@ The workflow runs every hour.
 - **El Niño page** (menu: El Niño): NOAA CPC status and synopsis, weekly Niño-3.4, the RONI index chart with the ECMWF SEAS5 Niño-3.4 outlook, the Indian Ocean Dipole outlook, a month-by-month rain and temperature outlook for India and five regions (Tamil Nadu and Puducherry included), what El Niño usually does in each season, and IMD's El Niño-year monsoon table. `enso.py` refreshes it every 12 hours; `enso.json` is the saved starting copy.
 - **Map layers "Rain vs normal (months)" and "Temperature vs normal (months)"** under "El Niño outlook": ECMWF SEAS5 monthly anomalies on the India grid; the Month slider moves through the next 6 to 7 months. Tapping a place also shows its monthly outlook.
 - **"Rain clouds, moving"** (Weather list): shaded 3D-looking clouds drawn from the ECMWF cloud cover and rain forecast, with blue rain under them, drifting with the wind. After the first refresh the Time slider covers the next 48 hours, hour by hour (`refresh.py` now also fetches hourly cloud cover and rain for the India grid). It is an illustration of the forecast, not a photo; the satellite view shows real clouds.
+
+## Worldwide view
+- **World weather grid** (`world.py`, every 12 hours): ECMWF IFS via Open-Meteo on a 6 degree grid from 66 S to 78 N (1,500 points): temperature, night low, rain, wind, cloud and humidity now, plus 10 days of highs, lows, rain and peak wind. The page loads it as `world.json` after the globe opens and blends it with the sharper India grid at India's edge. Until the first run makes it, the page shows India only.
+- **Wind particles, ocean wind and moving rain clouds** cover the whole globe (rain clouds outside India show clouds now, not the 48-hour animation).
+- **Exact forecast anywhere**: tapping a place outside India asks Open-Meteo for that spot in its own time zone.
+- **World cities** (`world_places.json`, made by `tools/make_world_places.py` from the GeoNames copy in the `geonamescache` package): every city of 100,000 people or more, every capital and each country's largest city, in English (Tamil names where GeoNames has them). Places inside India's boundary as claimed by the Government of India are filed under India. Web search (Open-Meteo geocoding) now covers every country.
+- India only for now: air quality, soil, evaporation, dust and gases, the 60-day and El Niño outlooks, wave height, and the 48-hour rain-cloud animation.

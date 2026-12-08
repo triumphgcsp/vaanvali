@@ -14,4 +14,8 @@ os.makedirs('site', exist_ok=True)
 open('site/index.html', 'w', encoding='utf-8').write(a)
 shutil.copy('places.json', 'site/places.json')      # all-India place list for search and map labels (GeoNames, CC BY 4.0)
 shutil.copy('cyclones.json', 'site/cyclones.json')  # the open page re-reads this every 10 minutes
+shutil.copy('world_places.json', 'site/world_places.json')  # world cities, English names (GeoNames, CC BY 4.0)
+# world weather grid (world.py, every 12 hours); the page shows India only until the first one exists
+if os.path.exists('world_live.json'):
+    shutil.copy('world_live.json', 'site/world.json')
 print('built', len(a))
