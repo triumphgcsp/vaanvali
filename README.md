@@ -9,7 +9,7 @@ The workflow runs every hour.
 - Live in the visitor's browser: when someone opens a place, the exact forecast for that spot (ECMWF IFS and AIFS, hourly for 72 hours and daily for 10 days) comes straight from Open-Meteo. Place search uses the built-in list first and the Open-Meteo place search for anything not in it.
 
 ## What does NOT refresh yet (kept from the saved snapshot)
-- Satellite images, 60-day outlook, soil moisture, evaporation, dust and gases, pollution forecast
+- 60-day outlook, soil moisture, evaporation, dust and gases, pollution forecast
   These need their own fetch steps. The page shows the snapshot date for them.
 
 ## All-India places, zoom and ocean view (added 6 Dec 2026)
@@ -51,3 +51,11 @@ The workflow runs every hour.
 - **Before launch: have a native speaker and a lawyer review the legal and safety text in Tamil and Hindi.** The translations are a careful draft, not certified legal translations.
 - Place names drawn on the 3D globe and model names (ECMWF, GFS, ICON) stay in English.
 - If you add or change English text in `app.html`, add it to `i18n_data.json`; untranslated text simply shows in English.
+
+## Satellite view, damage pictures, El Niño and moving rain clouds (added 8 Dec 2026)
+- **Why the old satellite view looked broken:** it was one saved 1024-pixel picture from 28 Nov 2026 baked into the page (`sats2.json`). It never refreshed and went blurry when zoomed in. It is replaced by live map tiles, and the page is 1.2 MB smaller.
+- **Satellite view now:** live tiles straight from NASA GIBS and Esri, free and with no key. Choose a picture in the "Satellite" list under the map: daily true colour (NOAA-20, NOAA-21, Terra), sharp photo map (Esri, street level), flood and water false colour, NASA 3-day flood water map, satellite rain (IMERG), plant health and drought (NDVI), ground heat, daily night lights (power cuts after storms) and normal night lights. For daily pictures the Day slider goes back 10 days, so you can compare before and after a storm or flood (Play steps through the days).
+- `sat_layers.py` reads NASA's tile list once a day in the workflow and tells the page the right tile set and newest date for each picture. Without it the page uses built-in settings and tries the other NASA tile sets by itself if one fails.
+- **El Niño page** (menu: El Niño): NOAA CPC status and synopsis, weekly Niño-3.4, the RONI index chart with the ECMWF SEAS5 Niño-3.4 outlook, the Indian Ocean Dipole outlook, a month-by-month rain and temperature outlook for India and five regions (Tamil Nadu and Puducherry included), what El Niño usually does in each season, and IMD's El Niño-year monsoon table. `enso.py` refreshes it every 12 hours; `enso.json` is the saved starting copy.
+- **Map layers "Rain vs normal (months)" and "Temperature vs normal (months)"** under "El Niño outlook": ECMWF SEAS5 monthly anomalies on the India grid; the Month slider moves through the next 6 to 7 months. Tapping a place also shows its monthly outlook.
+- **"Rain clouds, moving"** (Weather list): shaded 3D-looking clouds drawn from the ECMWF cloud cover and rain forecast, with blue rain under them, drifting with the wind. After the first refresh the Time slider covers the next 48 hours, hour by hour (`refresh.py` now also fetches hourly cloud cover and rain for the India grid). It is an illustration of the forecast, not a photo; the satellite view shows real clouds.
