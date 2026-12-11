@@ -611,14 +611,16 @@ function edgeFade(lat,lon){
    of each point). It is drawn over the coarse map and fades out at its edges. ---------- */
 const DGS=new Map();let DG=null,DGK='',dgT=null,dgWant='',DGC={k:'',F:null};
 const viewKm=()=>W/S.R*6371;
-function dgLayer(){const L=S.layer;if(!['h_t','h_w','h_r','h_fog','temp','acc','up_w','up_t'].includes(L))return null;
-  if(L==='temp'&&(S.t!==0||S.model==='diff'))return null;if(L==='acc'&&S.t>1)return null;return L}
-const dgAny=()=>S.layer!=='temp';  // these layers fetch a live grid at every zoom, so they work all over the world
+const DAYL=['temp','tmin','rain'];
+function dgLayer(){const L=S.layer;if(!['h_t','h_w','h_r','h_fog','temp','tmin','rain','acc','up_w','up_t'].includes(L))return null;
+  if(DAYL.includes(L)&&S.model!=='ifs')return null;if(L==='acc'&&S.t>1)return null;return L}
+const dgAny=()=>!DAYL.includes(S.layer);  // these layers fetch a live grid at every zoom, so they work all over the world
 const dgOn=()=>!!(DG&&DG.ok&&dgLayer()&&(dgAny()||viewKm()<1300)&&(!isUp(S.layer)||DG.lv===S.lv));
 function dgIdx(){if(!DG)return null;const L=S.layer,k=isH(L)?hrTimeStr(S.t):istStr(Date.now());const i=DG.tix.get(k);return i==null?null:i}
 function dgF(){if(!dgOn())return null;const i=dgIdx();if(i==null)return null;const L=S.layer,k=DG.key+L+i+'|'+S.t;if(DGC.k===k)return DGC.F;
   let F;const a=n=>DG.s[n].map(r=>r[i]);
   if(isUp(L)){if(!DG.up)return null;const j=Math.min(DG.time.length-1,i);F=DG.up[L==='up_w'?'ws':'t'].map(r=>r[j]);DGC.k=k;DGC.F=F;return F}
+  if(DAYL.includes(L)&&!(L==='temp'&&S.t===0)){if(!DG.d)return null;const d=Math.max(0,S.t-1),q=DG.d[L==='temp'?'tx':L==='tmin'?'tn':'pr'];F=q.map(r=>r?r[d]:null);DGC.k=k;DGC.F=F;return F}
   if(L==='h_t'||L==='temp')F=a('t');else if(L==='h_w')F=a('ws');else if(L==='h_r')F=a('pr');else if(L==='h_fog')F=DG.s.vis.some(r=>r[i]!=null)?a('vis'):null;
   else{const n=ACC[S.t];F=DG.s.pr.map(r=>{let x=0;for(let j=i;j<Math.min(r.length,i+n);j++)x+=r[j]||0;return x})}
   DGC.k=k;DGC.F=F;return F}
@@ -641,8 +643,8 @@ function dgPlan(){
   let nx=Math.min(cap,Math.ceil((lo1-lon0)/st)+2),ny=Math.min(cap,Math.ceil((la1-lat0)/st)+2);
   // keep every point inside the valid range of latitude and longitude
   const NYc=Math.min(ny,Math.floor((89-lat0)/st)+1),NXc=Math.min(nx,Math.floor((180-lon0)/st)+1);if(lat0<-89||NYc<2||NXc<2)return null;ny=NYc;nx=NXc;
-  const up=isUp(S.layer)?S.lv:'';
-  return {lat0,lon0,step:st,nx,ny,lv:up,key:[lat0,lon0,st,nx,ny,up].join(',')};
+  const up=isUp(S.layer)?S.lv:'',day=DAYL.includes(S.layer)?'d':'';
+  return {lat0,lon0,step:st,nx,ny,lv:up,day:!!day,key:[lat0,lon0,st,nx,ny,up,day].join(',')};
 }
 function dgSchedule(){
   const st=dgLayer()?(viewKm()<1300?1:0)+(dgOn()?2:0):-1;if(st!==S.dgst){S.dgst=st;legend()}
@@ -659,13 +661,15 @@ function dgFetch(pl){
   const url=base+'&hourly=temperature_2m,precipitation,wind_speed_10m,wind_direction_10m,visibility&models=ecmwf_ifs';
   // high up: only the chosen height, from the 0.25 degree model that has pressure levels
   const uurl=pl.lv?base+`&hourly=temperature_${pl.lv}hPa,wind_speed_${pl.lv}hPa,wind_direction_${pl.lv}hPa&models=ecmwf_ifs025`:null;
+  const durl=`https://api.open-meteo.com/v1/forecast?latitude=${la.join(',')}&longitude=${lo.join(',')}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&forecast_days=10&models=ecmwf_ifs&timezone=Asia%2FKolkata`;
   const J=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>Array.isArray(j)?j:[j]);
   DGK=pl.key;legend();
-  Promise.all([J(url),uurl?J(uurl):null]).then(([A,U])=>{
+  Promise.all([J(url),uurl?J(uurl):null,pl.day?J(durl).catch(()=>null):null]).then(([A,U,Dy])=>{
     if(A.length!==pl.nx*pl.ny)throw new Error('count');
     const g=Object.assign({},pl,{ok:true,time:A[0].hourly.time,s:{t:[],pr:[],ws:[],wd:[],vis:[]}});
     g.tix=new Map(g.time.map((t,i)=>[t,i]));
     for(const o of A){const h=o.hourly;g.s.t.push(h.temperature_2m);g.s.pr.push(h.precipitation);g.s.ws.push(h.wind_speed_10m);g.s.wd.push(h.wind_direction_10m);g.s.vis.push((h.visibility||[]).map(v=>v==null?null:Math.min(v,50000)/1000))}
+    if(Dy&&Dy.length===A.length)g.d={tx:Dy.map(o=>o.daily.temperature_2m_max),tn:Dy.map(o=>o.daily.temperature_2m_min),pr:Dy.map(o=>o.daily.precipitation_sum)};
     if(U&&U.length===A.length){const p=pl.lv;g.up={t:U.map(o=>o.hourly[`temperature_${p}hPa`]),ws:U.map(o=>o.hourly[`wind_speed_${p}hPa`]),wd:U.map(o=>o.hourly[`wind_direction_${p}hPa`])}}
     DGS.set(pl.key,g);if(DGS.size>14)DGS.delete(DGS.keys().next().value);
     if(DGK===pl.key){DG=g;DGC.k='';WU=null;overlayDirty=true;S.dirty=true;legend()}
@@ -837,11 +841,14 @@ function drawTiles(){
 /* ---------- moving rain clouds: model cloud cover and rain, drawn as shaded 3D cloud texture that drifts with the wind ---------- */
 const HR=DATA.hr&&DATA.hr.cl&&DATA.hr.cl.length===NX*NY?DATA.hr:null;
 const HRN=HR?HR.cl[0].length:0;
-const NZ=(()=>{const a=new Float32Array(256*256);let x=12345;for(let i=0;i<a.length;i++){x=(x*1103515245+12345)&0x7fffffff;a[i]=x/0x7fffffff}return a})();
+// random field for the cloud shapes (xorshift: even, with no stripes)
+const NZ=(()=>{const a=new Float32Array(256*256);let x=2463534242;for(let i=0;i<a.length;i++){x^=x<<13;x^=x>>>17;x^=x<<5;a[i]=(x>>>0)/4294967296}return a})();
 function vnoise(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
   const a=NZ[(yi&255)*256+(xi&255)],b=NZ[(yi&255)*256+((xi+1)&255)],c=NZ[((yi+1)&255)*256+(xi&255)],d=NZ[((yi+1)&255)*256+((xi+1)&255)];
   return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
 function fbm(x,y){return .5*vnoise(x,y)+.27*vnoise(x*2.03+17,y*2.03+9)+.15*vnoise(x*4.1+3,y*4.1+31)+.08*vnoise(x*8.3+51,y*8.3+7)}
+// softer version for zoomed-in views: the finest layer would only add pixel noise there
+function fbm3(x,y){return .55*vnoise(x,y)+.3*vnoise(x*2.03+17,y*2.03+9)+.15*vnoise(x*4.1+3,y*4.1+31)}
 // cloud cover (0..1) and rain (mm/h) fields for the chosen hour; between hours they blend while playing
 function cloudFields(){
   if(HR){const h=Math.min(HRN-1,S.t);
@@ -858,7 +865,8 @@ function renderClouds(scale){
   const img=octx.createImageData(w,h),d=img.data,sh=shctx.createImageData(w,h),sd=sh.data;
   const [CC,PR]=CLF,[U,V]=CLW;
   const T=performance.now()/1000,P=6,ph1=(T/P)%1,ph2=(ph1+.5)%1,w1=1-Math.abs(1-2*ph1),w2=1-w1;
-  const zoomK=Math.max(1.4,Math.min(60,S.R/200));   // more cloud detail as you zoom in
+  const zoomK=Math.max(1.4,Math.min(9,S.R/200));   // more cloud detail as you zoom in, but cloud puffs stay big and soft
+  const FB=S.R>900?fbm3:fbm;
   const p0=S.lat*DEG,sp0=Math.sin(p0),cp0=Math.cos(p0);
   const sx=Math.round(5*scale*Math.min(3,Math.max(1,S.zoom/2))),sy=Math.round(7*scale*Math.min(3,Math.max(1,S.zoom/2)));
   const i0=Math.max(0,Math.floor((cx-S.R)*scale)),i1=Math.min(w,Math.ceil((cx+S.R)*scale)),j0=Math.max(0,Math.floor((cy-S.R)*scale)),j1=Math.min(h,Math.ceil((cy+S.R)*scale));
@@ -876,8 +884,8 @@ function renderClouds(scale){
     if(c==null||c<.03)continue;
     // flow-map drift: two copies of the texture slide with the wind and cross-fade, so it never stretches
     const k=zoomK*.42,du=u*.018,dv=v*.018,X=lon*k,Y=-lat*k;
-    const a1=fbm(X-du*ph1*P*k,Y+dv*ph1*P*k),a2=fbm(X-du*ph2*P*k+37,Y+dv*ph2*P*k+11),n=a1*w1+a2*w2;
-    const b1=fbm(X-du*ph1*P*k+.35,Y+dv*ph1*P*k-.35),b2=fbm(X-du*ph2*P*k+37.35,Y+dv*ph2*P*k+10.65),n2=b1*w1+b2*w2;
+    const a1=FB(X-du*ph1*P*k,Y+dv*ph1*P*k),a2=FB(X-du*ph2*P*k+37,Y+dv*ph2*P*k+11),n=a1*w1+a2*w2;
+    const b1=FB(X-du*ph1*P*k+.35,Y+dv*ph1*P*k-.35),b2=FB(X-du*ph2*P*k+37.35,Y+dv*ph2*P*k+10.65),n2=b1*w1+b2*w2;
     const thr=1.02-c*.78,den=Math.max(0,Math.min(1,(n-thr+.1)/.28))*Math.min(1,c*1.5);
     const rf=Math.min(1,r/4);
     const shade=Math.max(.5,Math.min(1.12,.86+(n-n2)*3.2));
@@ -896,7 +904,8 @@ function renderClouds(scale){
 function drawClouds(busy){
   const now=performance.now();
   if(overlayDirty||now-clLast>(busy?90:60)){renderClouds(busy?.25:.4);clLast=now;overlayDirty=false}
-  ctx.imageSmoothingEnabled=true;ctx.drawImage(shOff,0,0,W,H);ctx.drawImage(off,0,0,W,H);
+  // a light blur keeps cloud edges soft instead of grainy
+  ctx.imageSmoothingEnabled=true;ctx.filter='blur(1.5px)';ctx.drawImage(shOff,0,0,W,H);ctx.filter='blur(.8px)';ctx.drawImage(off,0,0,W,H);ctx.filter='none';
 }
 
 /* ---------- satellite view: live map tiles, free and without keys ----------
@@ -1154,7 +1163,7 @@ function drawWind(){
 
 /* wind arrows on every map that has no moving wind lines (satellite, temperature, rain, fog...) */
 function drawArrows(){
-  if(!S.arrows||PART(S.layer)||isOcean(S.layer))return;
+  if(!S.arrows||PART(S.layer)||isOcean(S.layer)||S.layer==='rcloud')return;  // moving rain clouds already drift with the wind
   if(!WU)windField();
   const sp=MQ.matches?58:66,k=.25;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
   for(let y=sp*.6;y<H;y+=sp)for(let x=sp*.6+((y/sp|0)%2)*sp/2;x<W;x+=sp){
@@ -1214,7 +1223,15 @@ function draw(){
   drawCross();
   if(S.sel){const q=proj(S.sel[0],S.sel[1]);if(q[2]>0){
     ctx.strokeStyle='#6AA8FF';ctx.lineWidth=2;ctx.beginPath();ctx.arc(q[0],q[1],9,0,7);ctx.stroke();
-    ctx.fillStyle='#6AA8FF';ctx.beginPath();ctx.arc(q[0],q[1],3,0,7);ctx.fill();}}
+    ctx.fillStyle='#6AA8FF';ctx.beginPath();ctx.arc(q[0],q[1],3,0,7);ctx.fill();
+    // the value at the chosen spot, in a bubble above the pin (the exact point forecast for temperature now)
+    let val=null;if(S.layer==='temp'&&S.t===0&&S.model!=='diff'&&S.selTemp!=null)val=Math.round(S.selTemp)+'°C';
+    else{const pt=probeText(S.sel[0],S.sel[1]);if(pt)val=pt[1]}
+    if(val&&MQ.matches&&S.zoom>=2&&Math.hypot(q[0]-cx,q[1]-cy)<40)val=null;  // the phone crosshair read-out already shows it there
+    if(val){ctx.font='700 15px Inter,sans-serif';const tw=ctx.measureText(val).width+18,bx=q[0]-tw/2,by=q[1]-44;
+      ctx.fillStyle='rgba(8,28,51,.92)';ctx.beginPath();ctx.roundRect?ctx.roundRect(bx,by,tw,26,13):ctx.rect(bx,by,tw,26);ctx.fill();
+      ctx.beginPath();ctx.moveTo(q[0]-6,by+26);ctx.lineTo(q[0]+6,by+26);ctx.lineTo(q[0],by+33);ctx.fill();
+      ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(val,q[0],by+13.5);ctx.textAlign='left';ctx.textBaseline='alphabetic'}}}
   ctx.restore();
   // limb shading
   const lg=ctx.createRadialGradient(cx,cy,S.R*.7,cx,cy,S.R);
@@ -1233,7 +1250,7 @@ function labelValue(lat,lon,FV,un,nd){
   return '  '+(un.trim()==='%'||un.trim()==='°C'?v.toFixed(0)+un.trim():v.toFixed(nd?2:(Math.abs(v)<10?1:0))+(un.length<7?un:''));
 }
 function drawPlaces(){
-  SHOWN=[];if(S.R<180||tileZoom()>12.5)return;
+  SHOWN=[];if(S.R<180)return;
   const FV=(S.layer==='sat'||S.layer==='aqf'&&!AQF)?null:isOcean(S.layer)?(GO?oceanField():null):field();
   const dk=S.model==='diff'&&['temp','rain','wind','cloud','tmin'].includes(S.layer)?'diff':S.layer,un=(RAMPS[dk]||{}).unit||'';
   const nd=(dk==='soil'||dk==='diff')?2:0;
@@ -1457,7 +1474,7 @@ function legend(){
   if(isUp(S.layer)){const h=(LVS.find(l=>l[0]===S.lv)||LVS[2]);ex+=` · <span>Height</span>: <span data-keep>${h[1]} (${h[0]} hPa)</span>`}
   if(needHRL(S.layer)&&!HRL)ex+=' <span>Loading the hourly maps…</span>';
   if(S.layer==='acc')ex+=` · <span>${ACCN[S.t]}</span>`;
-  if(S.arrows&&!PART(S.layer)&&!isOcean(S.layer))ex+=' · <span>'+(isUp(S.layer)?'Arrows: wind at this height':'Arrows: surface wind')+'</span>';
+  if(S.arrows&&!PART(S.layer)&&!isOcean(S.layer)&&S.layer!=='rcloud')ex+=' · <span>'+(isUp(S.layer)?'Arrows: wind at this height':'Arrows: surface wind')+'</span>';
   if(dgLayer()){const pl=dgAny()||viewKm()<1300;
     if(dgOn()&&dgF())ex+=` <span class="dgtag"><span>${DG.step<=.15?'Fine detail: 9 km model for this view':'Live grid for this view'}</span> · <span>points every</span> <span data-keep>${Math.round(DG.step*111)} km</span></span>`;
     else if(pl&&DGK&&(!DG||DG.key!==DGK))ex+=' <span class="dgtag">Loading fine detail…</span>';
@@ -1487,11 +1504,11 @@ function sampleAll(lat,lon){
 }
 function nearest(lat,lon){const y=Math.max(0,Math.min(NY-1,Math.round((lat-LAT0)/STEP))),x=Math.max(0,Math.min(NX-1,Math.round((lon-LON0)/STEP)));return y*NX+x}
 function select(lat,lon,name,near){
-  S.sel=[lat,lon];S.name=name||null;S.near=near||null;S.selPlace=null;S.storm=null;
+  S.sel=[lat,lon];S.name=name||null;S.near=near||null;S.selPlace=null;S.storm=null;S.selTemp=null;
   panel();redraw(false);
 }
 function selectPlace(c,fly){
-  S.sel=[c[1],c[2]];S.name=c[0];S.selPlace=c;S.near=null;S.storm=null;
+  S.sel=[c[1],c[2]];S.name=c[0];S.selPlace=c;S.near=null;S.storm=null;S.selTemp=null;
   if(fly)flyTo(c[1],c[2],Math.max(S.zoom,250));
   panel();redraw(false);
 }
@@ -1684,6 +1701,7 @@ function panel(){
   fetchLive(lat,lon,marine).then(L=>{
     if(!S.sel||S.sel[0].toFixed(4)+','+S.sel[1].toFixed(4)!==key)return;
     const b=document.getElementById('livebox');if(b)b.innerHTML=liveHTML(L,o);
+    {const c=L.f&&L.f.current;const v=c?gv(c,'temperature_2m',IFS):null;if(v!=null){S.selTemp=v;redraw(false)}}
   }).catch(()=>{const m=document.getElementById('livemsg');if(m)m.textContent=o?'The exact forecast could not load, so the 2.5° grid values are shown.':'The forecast could not load. Check your connection and tap the place again.'});
   fetchMore(lat,lon).then(M=>{if(!S.sel||S.sel[0].toFixed(4)+','+S.sel[1].toFixed(4)!==key)return;fillMore(M,false)})
    .catch(()=>{const b=document.getElementById('morebox');if(b)b.innerHTML='<div class="sub">Hour by hour, fog, winds high up and the last 30 days could not load. Check your connection and tap the place again.</div>'});
