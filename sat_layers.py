@@ -15,8 +15,11 @@ WANT = ['VIIRS_NOAA20_CorrectedReflectance_TrueColor', 'VIIRS_NOAA21_CorrectedRe
         'MODIS_Terra_NDVI_8Day', 'MODIS_Terra_Land_Surface_Temp_Day', 'VIIRS_SNPP_DayNightBand_At_Sensor_Radiance',
         'VIIRS_SNPP_DayNightBand_ENCC', 'VIIRS_Black_Marble', 'VIIRS_SNPP_Thermal_Anomalies_375m_All',
         'MODIS_Combined_Thermal_Anomalies_All', 'BlueMarble_ShadedRelief_Bathymetry',
-        # geostationary pictures every 10 minutes (Himawari, sees India from 140.7 E): infrared and visible
-        'Himawari_AHI_Band13_Clean_Infrared', 'Himawari_AHI_Band3_Red_Visible_1km']
+        # geostationary pictures every 10 minutes: infrared and visible
+        'Himawari_AHI_Band13_Clean_Infrared', 'Himawari_AHI_Band3_Red_Visible_1km',
+        # and GOES-East / GOES-West for the Americas and the Pacific
+        'GOES-East_ABI_Band13_Clean_Infrared', 'GOES-West_ABI_Band13_Clean_Infrared',
+        'GOES-East_ABI_Band2_Red_Visible_1km', 'GOES-West_ABI_Band2_Red_Visible_1km']
 
 
 def age_minutes(path):

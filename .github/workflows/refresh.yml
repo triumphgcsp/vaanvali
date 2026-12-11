@@ -1,7 +1,7 @@
 name: Refresh Vaanvali data
 on:
   schedule:
-    - cron: '20 * * * *'   # every hour (UTC): cyclones every hour, forecasts when they are 5.5 hours old
+    - cron: '20 * * * *'   # every hour (UTC): cyclones every hour, forecasts when they are 5.5 hours old, world grid every 12 hours
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -25,6 +25,7 @@ jobs:
             enso_live.json
             sat_layers.json
             hourly_live.json
+            world_live.json
           key: vaanvali-data-${{ github.run_id }}
           restore-keys: vaanvali-data-
       - name: Forecasts (Open-Meteo), only when the cached ones are older than 5.5 hours
@@ -41,6 +42,13 @@ jobs:
           python hourly.py hourly_live.json --max-age 690 || echo "Hourly map refresh failed; the previous hourly maps stay online."
           after=$(sha1sum hourly_live.json 2>/dev/null || echo none)
           [ "$before" != "$after" ] && echo "changed=true" >> "$GITHUB_OUTPUT" || true
+      - name: World weather grid (Open-Meteo, 6 degrees), only when the cached one is older than 11.5 hours
+        id: world
+        run: |
+          before=$(sha1sum world_live.json 2>/dev/null || echo none)
+          python world.py world_live.json --max-age 690 || echo "World grid refresh failed; the previous world grid stays online."
+          after=$(sha1sum world_live.json 2>/dev/null || echo none)
+          [ "$before" != "$after" ] && echo "changed=true" >> "$GITHUB_OUTPUT" || true
       - name: Cyclones (GDACS)
         run: python cyclones.py cyclones.json
       - name: El Nino status and seasonal outlook (NOAA CPC, ECMWF SEAS5 via Open-Meteo), once every 12 hours
@@ -54,7 +62,7 @@ jobs:
       - name: Build the site
         run: |
           if [ -f data_live.json ]; then python build.py data_live.json; else python build.py data_snapshot.json; fi
-      - if: steps.fc.outputs.changed == 'true' || steps.enso.outputs.changed == 'true' || steps.hr.outputs.changed == 'true'
+      - if: steps.fc.outputs.changed == 'true' || steps.enso.outputs.changed == 'true' || steps.hr.outputs.changed == 'true' || steps.world.outputs.changed == 'true'
         uses: actions/cache/save@v4
         with:
           path: |
@@ -62,6 +70,7 @@ jobs:
             enso_live.json
             sat_layers.json
             hourly_live.json
+            world_live.json
           key: vaanvali-data-${{ github.run_id }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

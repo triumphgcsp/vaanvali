@@ -4,7 +4,7 @@ Rebuilds the site every 6 hours with fresh forecasts and publishes it on GitHub 
 
 ## What refreshes automatically
 The workflow runs every hour.
-- Every hour: cyclone tracks over the Indian Ocean from GDACS (`cyclones.py` writes `cyclones.json`). An open page re-reads `cyclones.json` every 10 minutes, so a new storm appears without a reload.
+- Every hour: cyclone tracks worldwide from GDACS (past storms: 60 days over the Indian Ocean, 15 days elsewhere) (`cyclones.py` writes `cyclones.json`). An open page re-reads `cyclones.json` every 10 minutes, so a new storm appears without a reload.
 - When the cached forecasts are 5.5 hours old (about every 6 hours): ECMWF IFS, ECMWF AIFS, NOAA GFS, DWD ICON forecasts (10 days, India grid), air quality PM2.5 and PM10, and ocean wind, gusts, pressure and wave height on a 2.5 degree Indian Ocean grid (`refresh.py`). The last good forecast file is kept in the Actions cache between runs.
 - Live in the visitor's browser: when someone opens a place, the exact forecast for that spot (ECMWF IFS and AIFS, hourly for 72 hours and daily for 10 days) comes straight from Open-Meteo. Place search uses the built-in list first and the Open-Meteo place search for anything not in it.
 
@@ -76,6 +76,18 @@ Limits, plainly:
 - The free forecast models are 9 km (ECMWF HRES) at best; no free model gives 5 km over India. "Village level" means the exact point is asked from the 9 km model with a ground-height correction, not a separate village model.
 - The all-India hourly map grid is 2° (about 220 km) to stay inside Open-Meteo's free daily limit; finer detail is fetched only for the area on screen when zoomed in.
 - The last 30 days are model analysis (Open-Meteo), not IMD rain-gauge readings.
-- Himawari sees India from 140.7° E, so the far west of India is viewed at a slant and looks a little blurred. EUMETSAT's Meteosat over the Indian Ocean would be better but is not offered keyless in a form the page can use.
+- Himawari sees India from 140.7° E, so the far west of India is viewed at a slant and looks a little blurred. GOES-East and GOES-West add the Americas and the Pacific. Europe, Africa and the Middle East have no free 10-minute pictures in NASA GIBS (Meteosat is not offered there), so the daily pictures are used for them.
+
+### All over the world (added 11 Dec 2026, same PR, includes the world globe work)
+- Hourly temperature, wind, rain and fog, rain totals for 24 and 48 hours, and wind and temperature high up work anywhere in the world: outside India the browser fetches a live grid for the area on screen from Open-Meteo (up to 19 × 17 points when the whole globe shows, down to 9 km apart when zoomed in). Inside India the 2° hourly file is used as well, so the map shows at once.
+- Rain totals for 3 to 10 days outside India come from the 6° world grid (`world.py`).
+- Place details (hour by hour, fog, winds high up, last 30 days) work for any place; outside India the times are the place's local time. Map times on the hourly slider stay in IST.
+- Infrared and visible satellite: Himawari, GOES-East and GOES-West stacked.
 - `hourly.py` runs every 12 hours (the 48-hour maps still start at the current hour) and adds about 680 Open-Meteo calls per run, about 1,400 a day. Without PR 7 the total is about 4,200 a day. With PR 7's world grid it is about 10,800 a day, a little over Open-Meteo's 10,000 free daily guide. GitHub runners change IP address, so it is unlikely to be blocked, but if you merge both, consider refreshing the world grid less often.
 - Tested here only with simulated data and simulated satellite tiles (this sandbox cannot reach Open-Meteo or NASA). Check the first workflow run and the live site.
+## Worldwide view
+- **World weather grid** (`world.py`, every 12 hours): ECMWF IFS via Open-Meteo on a 6 degree grid from 66 S to 78 N (1,500 points): temperature, night low, rain, wind, cloud and humidity now, plus 10 days of highs, lows, rain and peak wind. The page loads it as `world.json` after the globe opens and blends it with the sharper India grid at India's edge. Until the first run makes it, the page shows India only.
+- **Wind particles, ocean wind and moving rain clouds** cover the whole globe (rain clouds outside India show clouds now, not the 48-hour animation).
+- **Exact forecast anywhere**: tapping a place outside India asks Open-Meteo for that spot in its own time zone.
+- **World cities** (`world_places.json`, made by `tools/make_world_places.py` from the GeoNames copy in the `geonamescache` package): every city of 100,000 people or more, every capital and each country's largest city, in English (Tamil names where GeoNames has them). Places inside India's boundary as claimed by the Government of India are filed under India. Web search (Open-Meteo geocoding) now covers every country.
+- India only for now: air quality, soil, evaporation, dust and gases, the 60-day and El Niño outlooks, wave height, and the 48-hour rain-cloud animation.
