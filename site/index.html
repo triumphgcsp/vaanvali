@@ -213,7 +213,7 @@ tr.cur td{background:#EAF2FD;font-weight:600}
 :root[lang=ta] .vv-langsw button[lang=hi],:root[lang=hi] .vv-langsw button[lang=ta],.vv-langsw button[lang=ta]{font-family:'Noto Sans Tamil',Inter,sans-serif}
 .vv-langsw button[lang=hi]{font-family:'Noto Sans Devanagari',Inter,sans-serif}
 
-/* ---------- phone layout (Windy-style): full-screen map, top search, layer chips, forecast in a bottom sheet ---------- */
+/* ---------- phone layout: full-screen map, top search, layer chips, forecast in a bottom sheet ---------- */
 #menubtn,#sheetgrip,#zhome{display:none}
 @media (max-width:760px){
   html,body{height:100%;overflow:hidden}
@@ -778,7 +778,7 @@ function drawTiles(){
   ctx.restore();ctx.setTransform(dpr,0,0,dpr,0,0);
 }
 
-/* ---------- moving rain clouds (Windy-style): model cloud cover and rain, drawn as shaded 3D cloud texture that drifts with the wind ---------- */
+/* ---------- moving rain clouds: model cloud cover and rain, drawn as shaded 3D cloud texture that drifts with the wind ---------- */
 const HR=DATA.hr&&DATA.hr.cl&&DATA.hr.cl.length===NX*NY?DATA.hr:null;
 const HRN=HR?HR.cl[0].length:0;
 const NZ=(()=>{const a=new Float32Array(256*256);let x=12345;for(let i=0;i<a.length;i++){x=(x*1103515245+12345)&0x7fffffff;a[i]=x/0x7fffffff}return a})();
@@ -1189,7 +1189,7 @@ function drawPlaces(){
   }
   ctx.shadowBlur=0;ctx.shadowColor='transparent';ctx.textAlign='left';
 }
-/* centre crosshair (phones) and pointer read-out (desktop): the value under it, like Windy's picker */
+/* centre crosshair (phones) and pointer read-out (desktop): the value under it, like a map picker */
 const PROBE=document.createElement('button');PROBE.id='probe';PROBE.type='button';PROBE.hidden=true;
 PROBE.innerHTML='<span id="prl"></span> <b id="prv"></b> <span id="prf">Forecast ›</span>';
 let probeAt=null;

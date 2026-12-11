@@ -23,7 +23,7 @@ The workflow runs every hour.
 - Phones: full-screen map, search bar and layer chips on top, a ☰ menu for the pages, and the forecast in a bottom sheet (tap or drag the grip: peek, half, full). The footer is at the end of the sheet.
 - Storms: "▶ Play track and forecast" in a storm's panel (and "Replay storm" on desktop) moves the storm smoothly along its observed track, then its forecast track, with date, time and wind. The map follows it until you drag.
 - Street map: when you zoom in past state level, OpenStreetMap tiles fade in under the weather colours. Zoom goes down to about 1 km across a phone screen (the km scale shows under the zoom buttons). Tiles come from tile.openstreetmap.org (free, attribution shown on the map). Their tile policy is for light use: if the site gets heavy traffic, switch `TILE_URL` in app.html to a paid or self-hosted tile service.
-- Windy-style view: town names with the value underneath, the street map shaded into the weather colours, a centre crosshair on phones with a live reading (tap it for that point's forecast), and the value under the mouse on desktop.
+- Map labels view: town names with the value underneath, the street map shaded into the weather colours, a centre crosshair on phones with a live reading (tap it for that point's forecast), and the value under the mouse on desktop.
 - Storm swirl: around active storms (and during playback) the wind colours and particles follow an idealised cyclone vortex (Holland profile) built from the GDACS position and wind. The storm panel says it is an illustration, not a forecast wind map.
 
 ## Set up
@@ -61,7 +61,7 @@ The workflow runs every hour.
 - **"Rain clouds, moving"** (Weather list): shaded 3D-looking clouds drawn from the ECMWF cloud cover and rain forecast, with blue rain under them, drifting with the wind. After the first refresh the Time slider covers the next 48 hours, hour by hour (`refresh.py` now also fetches hourly cloud cover and rain for the India grid). It is an illustration of the forecast, not a photo; the satellite view shows real clouds.
 
 ## Hour by hour, rain totals, fog, winds high up, infrared satellite (added 11 Dec 2026)
-Asked for: Meteored-style features. What was added, and what it is built from (all free, no key):
+What was added, and what it is built from (all free, no key):
 - **Hour by hour (next 48 hours)** map layers: temperature, wind, rain and **fog and visibility**. The Time slider moves one hour at a time; Play runs through the 48 hours. Data: `hourly.py` (new) fetches ECMWF IFS HRES 9 km (`ecmwf_ifs`) on a 2° grid every 12 hours and writes `hourly_live.json`; `build.py` copies it to `site/hourly.json`, which the page loads after opening. Without the file those layers stay greyed out.
 - **Rain totals**: next 24 h, 48 h (hourly data), 3, 5, 7 and 10 days (daily model data), on the Total slider.
 - **High up in the sky**: wind and temperature at 1.5, 3, 5.5, 9 and 12 km (850, 700, 500, 300, 200 hPa, ECMWF IFS 0.25° via Open-Meteo, every 3 hours), with moving wind lines. Pick the height under the map.
