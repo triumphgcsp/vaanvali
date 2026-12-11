@@ -24,6 +24,7 @@ jobs:
             data_live.json
             enso_live.json
             sat_layers.json
+            hourly_live.json
           key: vaanvali-data-${{ github.run_id }}
           restore-keys: vaanvali-data-
       - name: Forecasts (Open-Meteo), only when the cached ones are older than 5.5 hours
@@ -32,6 +33,13 @@ jobs:
           before=$(sha1sum data_live.json 2>/dev/null || echo none)
           python refresh.py data_snapshot.json data_live.json --max-age 330 || echo "Forecast refresh failed; the previous forecasts stay online."
           after=$(sha1sum data_live.json 2>/dev/null || echo none)
+          [ "$before" != "$after" ] && echo "changed=true" >> "$GITHUB_OUTPUT" || true
+      - name: Hour-by-hour maps, fog and winds high up (Open-Meteo), only when the cached ones are older than 5.5 hours
+        id: hr
+        run: |
+          before=$(sha1sum hourly_live.json 2>/dev/null || echo none)
+          python hourly.py hourly_live.json --max-age 330 || echo "Hourly map refresh failed; the previous hourly maps stay online."
+          after=$(sha1sum hourly_live.json 2>/dev/null || echo none)
           [ "$before" != "$after" ] && echo "changed=true" >> "$GITHUB_OUTPUT" || true
       - name: Cyclones (GDACS)
         run: python cyclones.py cyclones.json
@@ -46,13 +54,14 @@ jobs:
       - name: Build the site
         run: |
           if [ -f data_live.json ]; then python build.py data_live.json; else python build.py data_snapshot.json; fi
-      - if: steps.fc.outputs.changed == 'true' || steps.enso.outputs.changed == 'true'
+      - if: steps.fc.outputs.changed == 'true' || steps.enso.outputs.changed == 'true' || steps.hr.outputs.changed == 'true'
         uses: actions/cache/save@v4
         with:
           path: |
             data_live.json
             enso_live.json
             sat_layers.json
+            hourly_live.json
           key: vaanvali-data-${{ github.run_id }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

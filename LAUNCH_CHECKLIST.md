@@ -23,3 +23,9 @@ A lawyer should review the final Terms, Privacy and Disclaimer text.
 ## Never do
 - Never show a past cyclone as live, use government names, logos or red/orange/yellow warning colours, or put a map of India in the logo without the official boundary.
 - [ ] Native-speaker and lawyer review of Tamil and Hindi legal/safety text (see i18n_review.csv)
+
+## Hourly, fog, high-up and infrared features (11 Dec 2026)
+- [ ] After the first workflow run, check the Actions log for "hourly maps refreshed" and open the "Fog and visibility" and "Wind high up" layers on the live site.
+- [ ] Open Satellite > "Infrared clouds" and check that pictures appear and the time slider steps back in half hours. If not, check the GIBS layer names in `sat_layers.py`.
+- [ ] Zoom into a district on "Temperature, hourly" and check the legend shows "Fine detail" and the point spacing.
+- [ ] Native speaker review of `i18n_review_extra.csv` (Tamil and Hindi).

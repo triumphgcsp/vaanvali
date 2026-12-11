@@ -59,3 +59,23 @@ The workflow runs every hour.
 - **El Niño page** (menu: El Niño): NOAA CPC status and synopsis, weekly Niño-3.4, the RONI index chart with the ECMWF SEAS5 Niño-3.4 outlook, the Indian Ocean Dipole outlook, a month-by-month rain and temperature outlook for India and five regions (Tamil Nadu and Puducherry included), what El Niño usually does in each season, and IMD's El Niño-year monsoon table. `enso.py` refreshes it every 12 hours; `enso.json` is the saved starting copy.
 - **Map layers "Rain vs normal (months)" and "Temperature vs normal (months)"** under "El Niño outlook": ECMWF SEAS5 monthly anomalies on the India grid; the Month slider moves through the next 6 to 7 months. Tapping a place also shows its monthly outlook.
 - **"Rain clouds, moving"** (Weather list): shaded 3D-looking clouds drawn from the ECMWF cloud cover and rain forecast, with blue rain under them, drifting with the wind. After the first refresh the Time slider covers the next 48 hours, hour by hour (`refresh.py` now also fetches hourly cloud cover and rain for the India grid). It is an illustration of the forecast, not a photo; the satellite view shows real clouds.
+
+## Hour by hour, rain totals, fog, winds high up, infrared satellite (added 11 Dec 2026)
+Asked for: Meteored-style features. What was added, and what it is built from (all free, no key):
+- **Hour by hour (next 48 hours)** map layers: temperature, wind, rain and **fog and visibility**. The Time slider moves one hour at a time; Play runs through the 48 hours. Data: `hourly.py` (new) fetches ECMWF IFS HRES 9 km (`ecmwf_ifs`) on a 2° grid every 6 hours and writes `hourly_live.json`; `build.py` copies it to `site/hourly.json`, which the page loads after opening. Without the file those layers stay greyed out.
+- **Rain totals**: next 24 h, 48 h (hourly data), 3, 5, 7 and 10 days (daily model data), on the Total slider.
+- **High up in the sky**: wind and temperature at 1.5, 3, 5.5, 9 and 12 km (850, 700, 500, 300, 200 hPa, ECMWF IFS 0.25° via Open-Meteo, every 3 hours), with moving wind lines. Pick the height under the map.
+- **Wind arrows on every map** (on by default, toggle in the layer list): satellite, temperature, rain, fog and all other layers show the wind direction. Hourly layers use the wind of the chosen hour.
+- **Satellite infrared and visible clouds** (Himawari, a new picture every 10 minutes, from NASA GIBS): infrared works day and night; visible only in daylight. The slider goes back 12 hours in half-hour steps. Infrared is now the first satellite picture for new visitors.
+- **Fine detail when zoomed in**: on temperature (now), hourly layers and 24/48 h rain totals, zooming in below about 1,300 km across makes the browser fetch a grid of up to 13 × 13 points over the screen from Open-Meteo (ECMWF 9 km; Open-Meteo corrects each point's temperature for its ground height). Points get as close as 9 km. The legend shows the point spacing.
+- **Place details** (tap any city or village): hour-by-hour cards for 48 hours (weather icon, temperature, rain, wind arrow, fog/visibility), rain in the next 24 h and 48 h, strongest gust, a fog line ("Fog likely, Fri 03:00 to 08:00"), a table of wind and temperature from the ground up to 12 km for the chosen hour, and the **last 30 days** (daily high, low and rain chart, rain total, rainy days).
+- Legend: five numbers under the colour bar, dark backing so it stays readable on bright maps.
+- New words in Tamil and Hindi are in `i18n_extra.json` (merged by `build.py`); `i18n_review_extra.csv` is the list for the reviewer.
+
+Limits, plainly:
+- The free forecast models are 9 km (ECMWF HRES) at best; no free model gives 5 km over India. "Village level" means the exact point is asked from the 9 km model with a ground-height correction, not a separate village model.
+- The all-India hourly map grid is 2° (about 220 km) to stay inside Open-Meteo's free daily limit; finer detail is fetched only for the area on screen when zoomed in.
+- The last 30 days are model analysis (Open-Meteo), not IMD rain-gauge readings.
+- Himawari sees India from 140.7° E, so the far west of India is viewed at a slant and looks a little blurred. EUMETSAT's Meteosat over the Indian Ocean would be better but is not offered keyless in a form the page can use.
+- `hourly.py` adds about 680 Open-Meteo calls per run, about 2,700 a day at 4 runs. With the world grid from PR 7, the total stays under 10,000 a day.
+- Tested here only with simulated data and simulated satellite tiles (this sandbox cannot reach Open-Meteo or NASA). Check the first workflow run and the live site.
