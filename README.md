@@ -62,7 +62,7 @@ The workflow runs every hour.
 
 ## Hour by hour, rain totals, fog, winds high up, infrared satellite (added 11 Dec 2026)
 Asked for: Meteored-style features. What was added, and what it is built from (all free, no key):
-- **Hour by hour (next 48 hours)** map layers: temperature, wind, rain and **fog and visibility**. The Time slider moves one hour at a time; Play runs through the 48 hours. Data: `hourly.py` (new) fetches ECMWF IFS HRES 9 km (`ecmwf_ifs`) on a 2° grid every 6 hours and writes `hourly_live.json`; `build.py` copies it to `site/hourly.json`, which the page loads after opening. Without the file those layers stay greyed out.
+- **Hour by hour (next 48 hours)** map layers: temperature, wind, rain and **fog and visibility**. The Time slider moves one hour at a time; Play runs through the 48 hours. Data: `hourly.py` (new) fetches ECMWF IFS HRES 9 km (`ecmwf_ifs`) on a 2° grid every 12 hours and writes `hourly_live.json`; `build.py` copies it to `site/hourly.json`, which the page loads after opening. Without the file those layers stay greyed out.
 - **Rain totals**: next 24 h, 48 h (hourly data), 3, 5, 7 and 10 days (daily model data), on the Total slider.
 - **High up in the sky**: wind and temperature at 1.5, 3, 5.5, 9 and 12 km (850, 700, 500, 300, 200 hPa, ECMWF IFS 0.25° via Open-Meteo, every 3 hours), with moving wind lines. Pick the height under the map.
 - **Wind arrows on every map** (on by default, toggle in the layer list): satellite, temperature, rain, fog and all other layers show the wind direction. Hourly layers use the wind of the chosen hour.
@@ -77,5 +77,5 @@ Limits, plainly:
 - The all-India hourly map grid is 2° (about 220 km) to stay inside Open-Meteo's free daily limit; finer detail is fetched only for the area on screen when zoomed in.
 - The last 30 days are model analysis (Open-Meteo), not IMD rain-gauge readings.
 - Himawari sees India from 140.7° E, so the far west of India is viewed at a slant and looks a little blurred. EUMETSAT's Meteosat over the Indian Ocean would be better but is not offered keyless in a form the page can use.
-- `hourly.py` adds about 680 Open-Meteo calls per run, about 2,700 a day at 4 runs. With the world grid from PR 7, the total stays under 10,000 a day.
+- `hourly.py` runs every 12 hours (the 48-hour maps still start at the current hour) and adds about 680 Open-Meteo calls per run, about 1,400 a day. Without PR 7 the total is about 4,200 a day. With PR 7's world grid it is about 10,800 a day, a little over Open-Meteo's 10,000 free daily guide. GitHub runners change IP address, so it is unlikely to be blocked, but if you merge both, consider refreshing the world grid less often.
 - Tested here only with simulated data and simulated satellite tiles (this sandbox cannot reach Open-Meteo or NASA). Check the first workflow run and the live site.

@@ -34,11 +34,11 @@ jobs:
           python refresh.py data_snapshot.json data_live.json --max-age 330 || echo "Forecast refresh failed; the previous forecasts stay online."
           after=$(sha1sum data_live.json 2>/dev/null || echo none)
           [ "$before" != "$after" ] && echo "changed=true" >> "$GITHUB_OUTPUT" || true
-      - name: Hour-by-hour maps, fog and winds high up (Open-Meteo), only when the cached ones are older than 5.5 hours
+      - name: Hour-by-hour maps, fog and winds high up (Open-Meteo), once every 12 hours
         id: hr
         run: |
           before=$(sha1sum hourly_live.json 2>/dev/null || echo none)
-          python hourly.py hourly_live.json --max-age 330 || echo "Hourly map refresh failed; the previous hourly maps stay online."
+          python hourly.py hourly_live.json --max-age 690 || echo "Hourly map refresh failed; the previous hourly maps stay online."
           after=$(sha1sum hourly_live.json 2>/dev/null || echo none)
           [ "$before" != "$after" ] && echo "changed=true" >> "$GITHUB_OUTPUT" || true
       - name: Cyclones (GDACS)
