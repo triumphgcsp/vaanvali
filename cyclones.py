@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Fetch tropical cyclones over the Indian Ocean from GDACS (free, no key) and write cyclones.json.
+"""Fetch tropical cyclones worldwide from GDACS (free, no key) and write cyclones.json.
 
 Each storm: {id, name, from, to, alert, current, wind, url, updated, track:[[lat, lon, wind_kmh, "YYYY-MM-DD HH:MM", observed 1/0], ...]}
-Active storms come first, then storms from the last 60 days. Track points marked 0 are forecast positions.
+Active storms anywhere come first, then past storms: the last 60 days over the Indian Ocean,
+the last 15 days elsewhere (so the world view is not crowded with old tracks). Track points marked 0 are forecast positions.
 Source order for the track: GDACS advisory timeline (observed + forecast), then the event geometry points,
 then the single event position. If GDACS cannot be reached the old cyclones.json is kept and the run carries on.
 """
@@ -11,7 +12,8 @@ import json, sys, time, datetime, urllib.request, urllib.parse
 API = 'https://www.gdacs.org/gdacsapi/api'
 # Indian Ocean: Arabian Sea, Bay of Bengal, and the South Indian Ocean west of Australia
 BOX = (-40.0, 35.0, 30.0, 120.0)  # lat min, lat max, lon min, lon max
-DAYS = 60
+DAYS = 60        # past storms kept over the Indian Ocean
+WORLD_DAYS = 15  # past storms kept elsewhere
 
 
 def get(url, tries=3):
@@ -128,6 +130,11 @@ def build(fetch=get, now=None):
         p = f.get('properties', {})
         coords = (f.get('geometry') or {}).get('coordinates') or [None, None]
         eid = int(p['eventid'])
+        current = str(p.get('iscurrent', 'false')).lower() == 'true'
+        ended = when(p.get('todate'))
+        near = coords[0] is not None and inside(coords[1], coords[0])
+        if not current and not near and ended and ended < today - datetime.timedelta(days=WORLD_DAYS):
+            continue  # an old storm far from India: skip it (and its track downloads)
         episodes = p.get('episodes') or []
         episode = p.get('episodeid') or (str(episodes[-1].get('details', '')).split('episodeid=')[-1].split('&')[0] if episodes else '')
         track = []
@@ -142,7 +149,9 @@ def build(fetch=get, now=None):
                 print('geometry failed', eid, e, file=sys.stderr)
         if not track and coords[0] is not None:
             track = [[round(coords[1], 2), round(coords[0], 2), None, fmt(when(p.get('todate'))), 1]]
-        if not track or not any(inside(t[0], t[1]) for t in track):
+        if not track:
+            continue
+        if not current and not any(inside(t[0], t[1]) for t in track) and ended and ended < today - datetime.timedelta(days=WORLD_DAYS):
             continue
         sev = p.get('severitydata') or {}
         winds = [t[2] for t in track if t[2] is not None]
@@ -151,7 +160,7 @@ def build(fetch=get, now=None):
             'name': str(p.get('eventname') or p.get('name') or f'TC {eid}').strip(),
             'from': str(p.get('fromdate', ''))[:10], 'to': str(p.get('todate', ''))[:10],
             'alert': str(p.get('alertlevel') or 'Green').capitalize(),
-            'current': str(p.get('iscurrent', 'false')).lower() == 'true',
+            'current': current,
             'wind': round(num(sev.get('severity')) or (max(winds) if winds else 0)),
             'url': ((p.get('url') or {}).get('report') or f'https://www.gdacs.org/report.aspx?eventtype=TC&eventid={eid}'),
             'track': track,
