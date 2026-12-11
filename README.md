@@ -85,6 +85,12 @@ Limits, plainly:
 - Infrared and visible satellite: Himawari, GOES-East and GOES-West stacked.
 - `hourly.py` runs every 12 hours (the 48-hour maps still start at the current hour) and adds about 680 Open-Meteo calls per run, about 1,400 a day. Without PR 7 the total is about 4,200 a day. With PR 7's world grid it is about 10,800 a day, a little over Open-Meteo's 10,000 free daily guide. GitHub runners change IP address, so it is unlikely to be blocked, but if you merge both, consider refreshing the world grid less often.
 - Tested here only with simulated data and simulated satellite tiles (this sandbox cannot reach Open-Meteo or NASA). Check the first workflow run and the live site.
+### Pick an hour, weather card at each village (added 11 Dec 2026, same PR)
+- An hour bar under the map lists the next 48 hours (India time). Tap an hour to move the map to that hour; from a daily layer it switches to the matching hourly map.
+- Tap any city or village: a card above the pin shows that hour's temperature, sky icon, wind, rain, gusts, visibility or fog, and cloud (ECMWF IFS 9 km via Open-Meteo, for that exact spot, in the place's own time zone). On the "High up in the sky" maps it also shows the wind and temperature at the chosen height.
+- The place panel starts with a "Next 5 days" strip (sky icon, high and low, rain) and draws a temperature curve above the hour cards. Tapping a day jumps to midday of that day when it is within the 48 hours.
+- New visitors now start on "Temperature, hourly" once the hourly maps load; a saved layer choice is kept.
+
 ## Worldwide view
 - **World weather grid** (`world.py`, every 12 hours): ECMWF IFS via Open-Meteo on a 6 degree grid from 66 S to 78 N (1,500 points): temperature, night low, rain, wind, cloud and humidity now, plus 10 days of highs, lows, rain and peak wind. The page loads it as `world.json` after the globe opens and blends it with the sharper India grid at India's edge. Until the first run makes it, the page shows India only.
 - **Wind particles, ocean wind and moving rain clouds** cover the whole globe (rain clouds outside India show clouds now, not the 48-hour animation).
